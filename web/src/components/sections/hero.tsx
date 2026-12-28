@@ -51,13 +51,13 @@ function TopProduct({ id }: { id: string }) {
   const p = PRODUCTS.find((x) => x.id === id)!;
   return (
     <div className="group flex h-full items-center gap-3 rounded-[18px] border border-line/70 bg-white p-2.5 transition duration-500 ease-out-expo hover:-translate-y-1 hover:border-gold hover:shadow-[0_16px_30px_-18px_rgba(36,22,13,0.5)]">
-      <Link href={`/order/?product=${p.id}`} className="size-16 shrink-0 overflow-hidden rounded-xl bg-white" aria-label={`Order ${p.name}, ${p.size}`}>
+      <Link href={`/order/?product=${p.id}`} className="size-14 shrink-0 overflow-hidden rounded-xl bg-white" aria-label={`Order ${p.name}, ${p.size}`}>
         <img src={asset(p.image)} alt="" className={"size-full transition-transform duration-700 group-hover:scale-110 " + (p.family === "whipped" ? "object-contain" : "object-cover")} />
       </Link>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[0.95rem] font-bold leading-tight">{p.family === "pure" ? "Pure Shea Butter" : "Whipped Shea"}</p>
-        <p className="text-xs text-muted">{p.size}</p>
-        <p className="mt-0.5 font-display text-[1.05rem] font-extrabold text-gold-deep">{money(p.price)}</p>
+        <p className="whitespace-nowrap text-[0.68rem] font-bold uppercase tracking-[0.12em] text-muted">{p.family === "pure" ? "4kg tub" : `${p.size} jar`}</p>
+        <p className="whitespace-nowrap font-bold leading-tight">{p.family === "pure" ? "Pure Shea" : "Whipped Shea"}</p>
+        <p className="mt-0.5 whitespace-nowrap font-display text-[1.05rem] font-extrabold text-gold-deep">{money(p.price)}</p>
       </div>
       <button
         onClick={(e) => {
@@ -111,7 +111,7 @@ export function Hero() {
       <motion.div
         aria-hidden
         className="absolute inset-0 -z-10"
-        animate={{ opacity: s.photo ? 1 : 0.8 }}
+        animate={{ opacity: s.photo ? 1 : 0.7 }}
         transition={{ duration: 1.4 }}
         style={{ background: "radial-gradient(ellipse 70% 62% at 50% 46%, rgba(251,247,239,0.92) 0%, rgba(251,247,239,0.78) 45%, rgba(251,247,239,0.35) 100%)" }}
       />
@@ -168,7 +168,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
           className="hidden items-stretch gap-3 rounded-[26px] border border-white/70 bg-white/65 p-3 shadow-[0_24px_60px_-30px_rgba(36,22,13,0.55)] backdrop-blur-xl lg:flex"
         >
-          <div className="flex w-44 shrink-0 flex-col justify-center px-3">
+          <div className="flex w-40 shrink-0 flex-col justify-center px-3">
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold-deep">Top products</p>
             <p className="mt-1 font-display text-xl font-extrabold leading-tight">Pure and whipped shea</p>
             <Link href="/products/" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-gold-deep hover:underline">
