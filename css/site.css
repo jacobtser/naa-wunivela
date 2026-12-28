@@ -2120,13 +2120,14 @@ a.c-item:hover {
   font-size: 16px;
   word-break: break-word;
 }
-.c-item span {
+.c-item div > span {
   display: block;
   font-size: 13px;
   color: var(--muted);
 }
 .form-card {
   position: relative;
+  align-self: start;
   padding: clamp(26px, 4vw, 48px);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -2927,4 +2928,14 @@ a.c-item:hover {
 .journey:not(.is-static) .step {
   flex-basis: clamp(260px, 26vw, 360px);
   gap: 12px;
+}
+/* reviews: every slide shares one grid cell so the stage fits the longest quote */
+.voice-stage {
+  display: grid;
+  min-height: 0 !important;
+}
+.voice {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
 }
