@@ -262,8 +262,9 @@
     }
 
     function getResponse(query) {
-      const q = query.toLowerCase().trim();
-      const queryWords = q.split(/\s+/).filter(w => w.length > 2);
+      const q = query.toLowerCase().replace(/[^a-z0-9\s'-]/g, " ").replace(/\s+/g, " ").trim();
+      // match "prices" to "price", "orders" to "order" and so on
+      const queryWords = q.split(/\s+/).filter(w => w.length > 2).map(w => (w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
       const queryBigrams = [];
       for (let i = 0; i < queryWords.length - 1; i++) {
         queryBigrams.push(queryWords[i] + " " + queryWords[i + 1]);
@@ -310,7 +311,7 @@
         }
       }
 
-      if (bestMatch && bestScore > 2) {
+      if (bestMatch && bestScore > 1) {
         return bestMatch;
       }
 

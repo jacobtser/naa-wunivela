@@ -191,7 +191,7 @@ function TeamPanel() {
           <div className="flex flex-1 flex-col p-4">
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-gold-deep">{m.role}</p>
             <h4 className="mt-1 font-bold leading-tight sm:text-lg">{m.name}</h4>
-            <p className="mt-1.5 line-clamp-3 hidden text-sm leading-snug text-ink-2 sm:block">{m.bio}</p>
+            <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-ink-2 sm:line-clamp-3 sm:text-sm">{m.bio}</p>
             {m.social && (
               <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
                 {(Object.entries(m.social) as [SocialKey, string][]).map(([k, url]) => (

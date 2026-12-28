@@ -48,7 +48,13 @@ export function Providers({ children }: { children: ReactNode }) {
   // Smooth scrolling, off for people who ask for less motion.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.1, anchors: { offset: -88 }, autoRaf: true });
+    const lenis = new Lenis({
+      duration: 1.1,
+      anchors: { offset: -88 },
+      autoRaf: true,
+      // let the chat assistant and Tawk scroll on their own
+      prevent: (node) => !!node.closest?.("#ai-assistant-widget, iframe"),
+    });
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     return () => {
