@@ -2,821 +2,604 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Naa-Wuni Vela | Premium Natural Shea Butter from North East Ghana</title>
     <meta
       name="description"
-      content="Naa-Wuni Vela - Premium natural shea butter products from sustainable Ghanaian sources"
+      content="Naa-Wuni Vela makes premium, unrefined shea butter by hand with rural women in Boaterigu, North East Ghana. Shop pure and whipped shea butter."
     />
-    <meta
-      name="keywords"
-      content="shea butter, natural, organic, skincare, Ghana, sustainable, beauty"
-    />
+    <meta name="keywords" content="shea butter, natural, organic, skincare, Ghana, sustainable, beauty, whipped shea" />
     <meta name="author" content="Naa-Wuni Vela Team" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Naa-Wuni Vela | Premium Natural Shea Butter</title>
-
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
-    <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/themes.css" />
-
-    <!-- Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=Montserrat:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Icons -->
+    <meta name="theme-color" content="#2b1b10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Naa-Wuni Vela | God is good, and so is our shea" />
+    <meta property="og:description" content="Premium unrefined shea butter, handmade by women in North East Ghana." />
+    <link rel="icon" type="image/webp" href="assets/web/logo-mark.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Manrope:wght@400;500;600;700;800&display=swap"
     />
-
-    <!-- AI Assistant Styles -->
-    <link rel="stylesheet" href="css/ai-assistant.css" />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/images/logo.jpeg" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/assistant.css" />
+    <link rel="preload" as="image" href="assets/web/hero-jar.webp" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("naawuni_theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Naa-Wuni Vela",
+        "slogan": "God is good, and so is our shea",
+        "email": "dobiastephen86@gmail.com",
+        "telephone": "+233556559201",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Boaterigu, Bunkpurugu-Nakpanduri District",
+          "addressRegion": "North East Region",
+          "addressCountry": "GH"
+        },
+        "founder": { "@type": "Person", "name": "Stephen Andrews Dobia" },
+        "foundingDate": "2023"
+      }
+    </script>
   </head>
 
-  <body data-theme="light">
-    <!-- Loading Spinner -->
-    <div class="loading-spinner" id="loadingSpinner">
-      <div class="spinner-wrapper">
-        <div class="spinner"></div>
+  <body class="page-home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <img class="preloader-logo" src="assets/web/logo-mark.webp" alt="" />
+        <div class="preloader-word" data-split-chars>God is good</div>
+        <div class="preloader-bar"><i></i></div>
       </div>
-      <span class="spinner-brand">Naa-Wuni Vela</span>
     </div>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar" id="navbar">
+    <header class="nav" id="nav">
       <div class="container">
-        <div class="nav-container">
-          <!-- Logo with enhanced visibility -->
-          <div class="logo-container">
-            <div class="logo-wrapper">
-              <img
-                src="assets/images/logo.jpeg"
-                alt="Naa-Wuni Vela Logo"
-                class="main-logo"
-              />
-            </div>
-            <h1 class="company-name">Naa-Wuni Vela</h1>
-          </div>
-
-          <!-- Main Navigation -->
-          <div class="nav-menu" id="navMenu">
-            <a href="#home" class="nav-link active" data-section="home">
-              <i class="fas fa-home"></i> Home
-            </a>
-            <a href="#products" class="nav-link" data-section="products">
-              <i class="fas fa-shopping-bag"></i> Products
-            </a>
-            <a href="#about" class="nav-link" data-section="about">
-              <i class="fas fa-info-circle"></i> About
-            </a>
-            <a href="#contact" class="nav-link" data-section="contact">
-              <i class="fas fa-envelope"></i> Contact
-            </a>
-          </div>
-
-          <!-- Theme Toggle -->
-          <button
-            id="themeToggle"
-            class="theme-toggle"
-            aria-label="Toggle theme"
-          >
-            <i class="fas fa-moon"></i>
-          </button>
-
-          <!-- Mobile Menu Toggle -->
-          <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="nav-shell">
+          <a href="#home" class="brand" aria-label="Naa-Wuni Vela home">
+            <img src="assets/web/logo-mark.webp" alt="" width="38" height="38" />
+            <span>Naa-Wuni Vela<small>Shea Project</small></span>
+          </a>
+          <nav class="nav-links" id="navLinks" aria-label="Main">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <a href="#products" data-spy="products">Shop</a>
+            <a href="#journey" data-spy="journey">Our craft</a>
+            <a href="#story" data-spy="story">Story</a>
+            <a href="#impact" data-spy="impact">Impact</a>
+            <a href="#team" data-spy="team">Team</a>
+            <a href="#contact" data-spy="contact">Contact</a>
+          </nav>
+          <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Switch light or dark theme">
+              <i class="fa-regular fa-moon theme-moon"></i>
+              <i class="fa-regular fa-sun theme-sun"></i>
+            </button>
+            <button class="icon-btn" id="bagBtn" aria-label="Open your bag">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="bag-count" id="bagCount">0</span>
+            </button>
+            <a href="order.html" class="btn btn-sm nav-cta" data-magnetic>Order now <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+              <span></span><span></span>
+            </button>
           </div>
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-      <div class="hero-background-slider">
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/25.png')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/40.png')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/60.png')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/AI shea.jpeg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/1.jpg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/6.jpg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/w.jpg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/pan.jpeg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/woman.jpeg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/water.jpg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/55.jpeg')"
-        ></div>
-        <div
-          class="hero-slide"
-          style="background-image: url('assets/images/logo.jpeg')"
-        ></div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a class="m-link" href="#products"><span>Shop</span></a>
+      <a class="m-link" href="#journey"><span>Our craft</span></a>
+      <a class="m-link" href="#story"><span>Story</span></a>
+      <a class="m-link" href="#impact"><span>Impact</span></a>
+      <a class="m-link" href="#contact"><span>Contact</span></a>
+      <div class="m-foot">
+        <a href="order.html" class="btn btn-gold" style="justify-self: start">Order now <i class="fa-solid fa-arrow-right"></i></a>
+        <span style="margin-top: 14px">+233 (055) 655 9201</span>
+        <span>dobiastephen86@gmail.com</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="orb orb-1" data-parallax="-0.12"></span>
+          <span class="orb orb-2" data-parallax="0.1"></span>
+          <span class="orb orb-3" data-parallax="-0.06"></span>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow fade-up d1">Naa-Wuni Vela · North East Ghana</p>
+            <h1 class="hero-title" aria-label="God is good, and so is our shea">
+              <span class="line" aria-hidden="true"><span class="word">God&nbsp;is</span> <span class="word">good,</span></span>
+              <span class="line" aria-hidden="true"><span class="word">&amp;&nbsp;so&nbsp;is</span> <span class="word">our</span></span>
+              <span class="line" aria-hidden="true"><span class="word gold-text">shea.</span></span>
+            </h1>
+            <p class="hero-sub fade-up d2">
+              Empowering rural women through sustainable shea butter production and agroforestry practices in the
+              North East Region of Ghana.
+            </p>
+            <div class="hero-actions fade-up d3">
+              <a href="#products" class="btn btn-gold" data-magnetic>Shop the collection <i class="fa-solid fa-arrow-right"></i></a>
+              <button class="btn btn-ghost" data-magnetic data-open-video>
+                <span class="play-dot"><i class="fa-solid fa-play"></i></span> Watch our story
+              </button>
+            </div>
+            <div class="hero-proof fade-up d4">
+              <div><strong data-count="50">0</strong><span>women empowered</span></div>
+              <div><strong>100%</strong><span>natural and unrefined</span></div>
+              <div><strong>2023</strong><span>founded in Boaterigu</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="arch" id="heroArch">
+              <img src="assets/web/hero-jar.webp" alt="A jar of Naa-Wuni Vela shea butter among shea nuts" class="is-active" />
+              <img src="assets/web/woman-pan.webp" alt="A smiling woman from the collective carrying a basin" loading="lazy" />
+              <img src="assets/web/step-butter.webp" alt="Freshly made shea butter in a bowl" loading="lazy" />
+              <img src="assets/web/women-collective.webp" alt="Women of the Naa-Wuni Vela collective" loading="lazy" />
+              <img src="assets/web/hero-tin.webp" alt="A golden tin of shea butter" loading="lazy" />
+              <div class="arch-caption"><span class="arch-dots" id="archDots"></span></div>
+            </div>
+            <div class="spin-badge" aria-hidden="true">
+              <svg viewBox="0 0 132 132">
+                <defs><path id="circlePath" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" /></defs>
+                <text><textPath href="#circlePath">100% unrefined · women made · grade A ·</textPath></text>
+              </svg>
+              <div class="badge-core"><img src="assets/web/logo-mark.webp" alt="" /></div>
+            </div>
+            <div class="float-card">
+              <img src="assets/web/step-nuts.webp" alt="" />
+              <div><strong>From Boaterigu</strong><span>Picked and pressed by hand</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+      </section>
+
+      <div aria-hidden="true">
+        <div class="marquee"><div class="marquee-track" data-marquee="Unrefined|Grade A|No additives|Women-made|North East Ghana|Sustainably sourced"></div></div>
+        <div class="marquee alt"><div class="marquee-track" data-marquee="God is good|Naa-Wuni Vela|Pure shea|Fair trade|Agroforestry|Made with love"></div></div>
       </div>
 
-      <div class="hero-overlay"></div>
-
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-text animate-fade-in animate-visible">
-            <h1 class="hero-title">
-              God Is Good <span class="highlight">& So Is Our Shea</span>
-            </h1>
-            <p class="hero-subtitle">
-              Empowering rural women through sustainable shea butter production and agroforestry practices in the Northeast region of Ghana.
+      <!-- PRODUCTS -->
+      <section class="section products" id="products">
+        <div class="container">
+          <div class="products-head">
+            <div class="section-head" style="margin: 0">
+              <span class="eyebrow" data-reveal>Our collection</span>
+              <h2 class="section-title" data-split>Premium shea, <em>crafted with love</em></h2>
+            </div>
+            <p class="section-lead" data-reveal style="--d: 0.15s">
+              Deliberately crafted with love, pure and natural. Pick a size, add it to your bag and finish your order
+              with our team on WhatsApp.
             </p>
-            <div class="hero-buttons">
-              <a href="order.html" class="cta-button primary">
-                <i class="fas fa-shopping-bag"></i> Shop Now
-              </a>
-              <button
-                class="cta-button secondary"
-                onclick="scrollToSection('about')"
-              >
-                <i class="fas fa-play-circle"></i> Watch Our Story
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <!-- JOURNEY -->
+      <section class="journey" id="journey" aria-label="How our shea butter is made">
+        <div class="journey-pin" id="journeyPin">
+          <div class="journey-sticky">
+            <div class="container journey-head">
+              <div>
+                <span class="eyebrow">Our craft</span>
+                <h2 class="section-title" style="margin-top: 14px">From nut <em>to butter</em></h2>
+              </div>
+              <p>Every jar starts with shea nuts gathered in our community and ends in the hands of the women who make it.</p>
+            </div>
+            <div class="journey-track" id="journeyTrack">
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-nuts.webp" alt="Shea nuts gathered for processing" loading="lazy" /><span class="step-num">01</span></div>
+                <h3>Gathered</h3>
+                <p>Shea nuts are collected from the trees around our community in the North East Region.</p>
+              </article>
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-sorting.webp" alt="Women sorting shea nuts on the ground" loading="lazy" /><span class="step-num">02</span></div>
+                <h3>Sorted</h3>
+                <p>The women spread, dry and sort the nuts by hand, keeping only the best.</p>
+              </article>
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-pounding.webp" alt="A woman pounding shea kernels" loading="lazy" /><span class="step-num">03</span></div>
+                <h3>Pounded</h3>
+                <p>Kernels are crushed and ground into a rich paste, the way it has been done for generations.</p>
+              </article>
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-kneading.webp" alt="Women kneading shea paste in basins" loading="lazy" /><span class="step-num">04</span></div>
+                <h3>Kneaded</h3>
+                <p>Together in the yard, the paste is kneaded with water until the butter rises.</p>
+              </article>
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-cooking.webp" alt="Shea butter being cooked over a fire" loading="lazy" /><span class="step-num">05</span></div>
+                <h3>Cooked</h3>
+                <p>The butter is gently heated and cleaned so only the pure oil remains.</p>
+              </article>
+              <article class="step">
+                <div class="step-img"><img src="assets/web/step-butter.webp" alt="Finished shea butter in a bowl" loading="lazy" /><span class="step-num">06</span></div>
+                <h3>Ready for you</h3>
+                <p>Set, whipped or packed into tubs, and sent to you with love from Boaterigu.</p>
+              </article>
+            </div>
+            <div class="journey-progress" aria-hidden="true"><i id="journeyBar"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section class="section" id="story">
+        <div class="container story-grid">
+          <div class="story-copy">
+            <span class="eyebrow" data-reveal>Our story</span>
+            <h2 class="section-title" style="margin: 18px 0 30px" data-split>From Ghana <em>with love</em></h2>
+            <p class="lede" data-reveal>
+              Naa-Wuni Vela means "God is Good". The project was founded by Stephen Andrews Dobia to empower rural
+              women in the Bunkpurugu-Nakpanduri District.
+            </p>
+            <p data-reveal>
+              Stephen Andrews DOBIA founded the Naa-Wuni Vela (God is Good) Shea Empowering Project to empower rural
+              women in the Bunkpurugu-Nakpanduri District, North-East Region, Ghana through sustainable shea butter
+              production and agroforestry practices guided by a mission to create economic opportunities and restore
+              dignity through work, the project equips women with practical skills, production resources, and market
+              access to transform shea processing into a reliable source of income.
+            </p>
+            <p data-reveal>
+              Driven by a vision of self-reliant and resilient communities, Naa-Wuni Vela Shea Empowering Project
+              combines social impact with enterprise development to promote long-term sustainability. Through
+              women-led leadership and environmentally conscious practices, the project strengthens a locally rooted
+              shea value chain that creates economic opportunities, uplifts communities, and fosters inclusive
+              development.
+            </p>
+
+            <div class="timeline" id="timeline">
+              <span class="timeline-fill" id="timelineFill"></span>
+              <div class="t-item" data-reveal>
+                <div class="t-year">2023</div>
+                <h4>The beginning</h4>
+                <p>Founded by Stephen Dobia with a vision to empower local women and share Ghana's premium shea butter with the world.</p>
+              </div>
+              <div class="t-item" data-reveal>
+                <div class="t-year">2024</div>
+                <h4>First prototype</h4>
+                <p>The shea was birthed. This is where the theoretical knowledge was brought to life in a physical product.</p>
+              </div>
+              <div class="t-item" data-reveal>
+                <div class="t-year">2025</div>
+                <h4>Sustainability certification</h4>
+                <p>Achieved organic and sustainable sourcing certifications, ensuring environmental responsibility.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-media">
+            <div class="video-card" id="storyVideo" role="button" tabindex="0" aria-label="Play our story video" data-cursor="view" data-cursor-label="Play">
+              <span class="video-play"><i class="fa-solid fa-play"></i></span>
+              <span class="video-label">Watch our journey from farm to finished product</span>
+            </div>
+            <div class="collage">
+              <figure data-reveal="clip"><img src="assets/web/women-group.webp" alt="Our women collectives" loading="lazy" /></figure>
+              <figure data-reveal="clip" style="--d: 0.15s"><img src="assets/web/borehole-kids.webp" alt="Children at the repaired borehole" loading="lazy" /></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPACT -->
+      <section class="section impact" id="impact">
+        <div class="container">
+          <div class="impact-band" data-reveal="scale">
+            <img src="assets/web/community-gathering.webp" alt="Women of Boaterigu gathered in the community" loading="lazy" data-parallax="0.08" />
+            <div class="impact-band-copy">
+              <span class="eyebrow">Our impact</span>
+              <h2 style="margin-top: 14px">Making a difference for <em>people and planet</em></h2>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat" data-reveal>
+              <div class="stat-ico"><i class="fa-solid fa-people-group"></i></div>
+              <div class="stat-num" data-count="50">0</div>
+              <div class="stat-label">Women empowered</div>
+            </div>
+            <div class="stat" data-reveal style="--d: 0.08s">
+              <div class="stat-ico"><i class="fa-solid fa-tree"></i></div>
+              <div class="stat-num" data-count="1000">0</div>
+              <div class="stat-label">Trees to be planted</div>
+            </div>
+            <div class="stat" data-reveal style="--d: 0.16s">
+              <div class="stat-ico"><i class="fa-solid fa-briefcase"></i></div>
+              <div class="stat-num" data-count="25">0</div>
+              <div class="stat-label">Jobs to be created</div>
+            </div>
+            <div class="stat" data-reveal style="--d: 0.24s">
+              <div class="stat-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="stat-num" data-count="50">0</div>
+              <div class="stat-label">Youth to be trained</div>
+            </div>
+          </div>
+
+          <div class="impact-rows">
+            <div class="i-row">
+              <div class="i-media" data-reveal="clip"><img src="assets/web/women-collective.webp" alt="Women empowerment" loading="lazy" /></div>
+              <div class="i-copy" data-reveal>
+                <span class="i-num">01</span>
+                <h3>Women empowerment</h3>
+                <p>We work directly with women's cooperatives, providing fair wages, training, and support for sustainable livelihoods.</p>
+                <ul class="ticks">
+                  <li><i class="fa-solid fa-check"></i> Fair trade</li>
+                  <li><i class="fa-solid fa-check"></i> Skills development programs</li>
+                  <li><i class="fa-solid fa-check"></i> Business mentorship</li>
+                  <li><i class="fa-solid fa-check"></i> Environmental sustainability</li>
+                </ul>
+              </div>
+            </div>
+            <div class="i-row flip">
+              <div class="i-media" data-reveal="clip"><img src="assets/web/borehole.webp" alt="A child drinking from the repaired borehole" loading="lazy" /></div>
+              <div class="i-copy" data-reveal>
+                <span class="i-num">02</span>
+                <h3>Community impact</h3>
+                <p>Repaired a long-ago spoiled borehole for the people of Boaterigu community to have access to clean and safe water.</p>
+                <ul class="ticks">
+                  <li><i class="fa-solid fa-check"></i> Free water accessibility for all</li>
+                  <li><i class="fa-solid fa-check"></i> Clean and safe water for all</li>
+                  <li><i class="fa-solid fa-check"></i> Borehole maintenance</li>
+                  <li><i class="fa-solid fa-check"></i> Improved health outcomes</li>
+                </ul>
+              </div>
+            </div>
+            <div class="i-row">
+              <div class="i-media" data-reveal="clip"><img src="assets/web/processing-basins.webp" alt="Women processing shea in basins" loading="lazy" /></div>
+              <div class="i-copy" data-reveal>
+                <span class="i-num">03</span>
+                <h3>Community impact &amp; capacity building</h3>
+                <p>In 2025, the project made its first measurable community impact while acquiring basic production equipment to support local shea processing activities.</p>
+                <ul class="ticks">
+                  <li><i class="fa-solid fa-check"></i> Organic farming methods</li>
+                  <li><i class="fa-solid fa-check"></i> Reforestation projects</li>
+                  <li><i class="fa-solid fa-check"></i> Eco-friendly packaging</li>
+                  <li><i class="fa-solid fa-check"></i> Water conservation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="section" id="team">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal>Meet our family</span>
+            <h2 class="section-title" data-split>The people <em>behind the shea</em></h2>
+            <p class="section-lead" data-reveal>The dedicated team behind Naa-Wuni Vela's success.</p>
+          </div>
+          <div class="team-grid" id="teamGrid"></div>
+          <div id="supporters"></div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section voices" id="voices" style="padding-top: 0">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal>What our customers say</span>
+          </div>
+          <div class="voice-wrap">
+            <div class="voice-stage" id="voiceStage" aria-live="polite"></div>
+            <div class="voice-controls">
+              <button class="ring-btn" id="voicePrev" aria-label="Previous review"><i class="fa-solid fa-arrow-left"></i></button>
+              <span class="voice-count" id="voiceCount">1 / 5</span>
+              <button class="ring-btn" id="voiceNext" aria-label="Next review">
+                <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" id="voiceRing" /></svg>
+                <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="products" class="section products-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Our Collection</span>
-          <h2 class="section-title">Premium Shea Products</h2>
-          <p class="section-subtitle">
-            Deliberately crafted with love, pure and natural
-          </p>
-          <div class="title-decoration">
-            <span></span>
-            <i class="fas fa-leaf"></i>
-            <span></span>
+          <div class="share-band" data-reveal>
+            <div>
+              <h3>Share your experience</h3>
+              <p>We'd love to hear from you! Share how Naa-Wuni Vela has impacted you.</p>
+            </div>
+            <button class="btn btn-ghost" data-share-story data-magnetic><i class="fa-regular fa-comment"></i> Share your story</button>
           </div>
         </div>
+      </section>
 
-        <div class="products-grid" id="productsGrid">
-          <!-- Products loaded dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section with Tabs -->
-    <section id="about" class="section about-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Our Essence</span>
-          <h2 class="section-title">About Naa-Wuni Vela</h2>
-          <p class="section-subtitle">Discover our journey, team, and impact</p>
-          <div class="title-decoration">
-            <span></span>
-            <i class="fas fa-leaf"></i>
-            <span></span>
+      <!-- SUPPORT CTA -->
+      <section class="container">
+        <div class="cta-big" data-reveal="scale">
+          <div>
+            <span class="eyebrow">Want to support our mission?</span>
+            <h2 style="margin-top: 16px">Grow the circle <em>with us</em></h2>
+            <p>Join our network of supporters and help empower more women and communities through sustainable shea production.</p>
+            <a href="#contact" class="btn btn-gold" data-become-supporter data-magnetic><i class="fa-solid fa-handshake"></i> Become a supporter</a>
           </div>
+          <div class="cta-art"><img src="assets/web/woman-portrait.webp" alt="A woman from the collective holding shea products" loading="lazy" /></div>
         </div>
+      </section>
 
-        <!-- Tab Navigation -->
-        <div class="about-tabs">
-          <div class="tab-buttons">
-            <button class="tab-button active" data-tab="story">
-              <i class="fas fa-history"></i> Our Story
-            </button>
-            <button class="tab-button" data-tab="team">
-              <i class="fas fa-users"></i> Our Team
-            </button>
-            <button class="tab-button" data-tab="impact">
-              <i class="fas fa-seedling"></i> Our Impact
-            </button>
-            <button class="tab-button" data-tab="supporters">
-              <i class="fas fa-heart"></i> Our Supporters
-            </button>
-          </div>
-
-          <!-- Tab Content -->
-          <div class="tab-content-wrapper">
-            <!-- Our Story Tab -->
-            <div id="story-tab" class="tab-content active">
-              <div class="story-content">
-                <div class="story-text animate-slide-left">
-                  <h3>From Ghana With Love</h3>
-                  <p>
-                    Stephen Andrews DOBIA founded the Naa-Wuni Vela (God is Good) Shea Empowering Project to empower rural women in the Bunkpurugu-Nakpanduri District, North-East Region, Ghana through sustainable shea butter production and agroforestry practices guided by a mission to create economic opportunities and restore dignity through work, the project equips women with practical skills, production resources, and market access to transform shea processing into a reliable source of income.
-                    Driven by a vision of self-reliant and resilient communities, Naa-Wuni Vela Shea Empowering Project combines social impact with enterprise development to promote long-term sustainability. Through women-led leadership and environmentally conscious practices, the project strengthens a locally rooted shea value chain that creates economic opportunities, uplifts communities, and fosters inclusive development.
-                  </p>
-
-                  <div class="story-timeline">
-                    <div class="timeline-item">
-                      <div class="timeline-year">2023</div>
-                      <div class="timeline-content">
-                        <h4>The Beginning</h4>
-                        <p>
-                          Founded by Stephen Dobia with a vision to empower
-                          local women and share Ghana's premium shea butter with
-                          the world.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="timeline-item">
-                      <div class="timeline-year">2024</div>
-                      <div class="timeline-content">
-                        <h4>First Prototype</h4>
-                        <p>
-                          The shea was birthed. This is where the theoretical
-                          knowledge was brought to life in a physical product.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="timeline-item">
-                      <div class="timeline-year">2025</div>
-                      <div class="timeline-content">
-                        <h4>Sustainability Certification</h4>
-                        <p>
-                          Achieved organic and sustainable sourcing
-                          certifications, ensuring environmental responsibility.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="story-media animate-slide-right">
-                  <div class="story-video">
-                    <div class="video-container" id="storyVideo" data-video-id="7XmZUcGAlCU">
-                      <div class="video-poster" id="videoPoster">
-                        <div class="play-button">
-                          <i class="fas fa-play"></i>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="video-caption">
-                      Watch our journey from farm to finished product
-                    </p>
-                  </div>
-
-                  <div class="story-images">
-                    <img
-                      src="assets/images/women.jpg"
-                      alt="Our Women Collectives"
-                      class="story-img"
-                    />
-                    <img
-                      src="assets/images/w.jpg"
-                      alt="repaired borehole"
-                      class="story-img"
-                    />
-                  </div>
-                </div>
+      <!-- CONTACT -->
+      <section class="section" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow" data-reveal>Get in touch</span>
+            <h2 class="section-title" style="margin-top: 18px" data-split>Let's <em>talk shea</em></h2>
+            <p class="section-lead" data-reveal style="margin-top: 18px">We'd love to hear from you, whether it is an order, a partnership or your story.</p>
+            <div class="contact-list">
+              <div class="c-item" data-reveal>
+                <span class="c-ico"><i class="fa-solid fa-location-dot"></i></span>
+                <div><small>Our location</small><strong>Boaterigu, Bunkpurugu-Nakpanduri District</strong><span>North East Region, Ghana</span></div>
               </div>
-
-              <!-- Testimonials Section within Story Tab -->
-              <div class="testimonials-section">
-                <h3>What Our Customers Say</h3>
-                <div class="testimonials-slider">
-                  <div class="testimonials-container" id="testimonialsSlider">
-                    <!-- Testimonials loaded dynamically -->
-                  </div>
-
-                  <div class="testimonial-controls">
-                    <button class="testimonial-prev" onclick="prevTestimonial()">
-                      <i class="fas fa-chevron-left"></i>
-                    </button>
-
-                    <div class="testimonial-dots" id="testimonialDots">
-                      <!-- Dots loaded dynamically -->
-                    </div>
-
-                    <button class="testimonial-next" onclick="nextTestimonial()">
-                      <i class="fas fa-chevron-right"></i>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="testimonial-form">
-                  <h4>Share Your Experience</h4>
-                  <p>
-                    We'd love to hear from you! Share how Naa-Wuni Vela has
-                    impacted you.
-                  </p>
-                  <button
-                    class="share-testimonial-btn"
-                    onclick="shareStory()"
-                  >
-                    <i class="fas fa-comment"></i> Share Your Story
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Our Team Tab -->
-            <div id="team-tab" class="tab-content">
-              <div class="team-intro">
-                <h3>Meet Our Family</h3>
-                <p>The dedicated team behind Naa-Wuni Vela's success</p>
-              </div>
-
-              <div class="team-grid" id="teamGrid">
-                <!-- Team members loaded dynamically -->
-              </div>
-            </div>
-
-            <!-- Our Impact Tab -->
-            <div id="impact-tab" class="tab-content">
-              <div class="impact-intro">
-                <h3>Making a Difference</h3>
-                <p>Our commitment to people and planet</p>
-              </div>
-
-              <div class="impact-stats">
-                <div class="stat-card animate-fade-in">
-                  <div class="stat-icon">👥</div>
-                  <div class="stat-number" data-count="50">0</div>
-                  <div class="stat-label">Women Empowered</div>
-                </div>
-
-                <div
-                  class="stat-card animate-fade-in"
-                  style="animation-delay: 0.1s"
-                >
-                  <div class="stat-icon">🌳</div>
-                  <div class="stat-number" data-count="1000">0</div>
-                  <div class="stat-label">Trees To Be Planted</div>
-                </div>
-
-                <div
-                  class="stat-card animate-fade-in"
-                  style="animation-delay: 0.2s"
-                >
-                  <div class="stat-icon">💰</div>
-                  <div class="stat-number" data-count="25">0</div>
-                  <div class="stat-label">Jobs to be created</div>
-                </div>
-
-                <div
-                  class="stat-card animate-fade-in"
-                  style="animation-delay: 0.3s"
-                >
-                  <div class="stat-icon">🎓</div>
-                  <div class="stat-number" data-count="50">0</div>
-                  <div class="stat-label">Youth To Be Trained</div>
-                </div>
-              </div>
-
-              <div class="impact-details">
-                <div class="impact-card">
-                  <div class="impact-image">
-                    <img
-                      src="assets/images/women.jpg"
-                      alt="Women Empowerment"
-                    />
-                  </div>
-                  <div class="impact-content">
-                    <h4>Women Empowerment</h4>
-                    <p>
-                      We work directly with women's cooperatives, providing fair
-                      wages, training, and support for sustainable livelihoods.
-                    </p>
-                    <ul class="impact-list">
-                      <li>
-                        <i class="fas fa-check-circle"></i> Fair trade 
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Skills development
-                        programs
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Business mentorship
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Environmental
-                        Sustainability
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="impact-card">
-                  <div class="impact-image">
-                    <img
-                      src="assets/images/water.jpg"
-                      alt="Communities Impact"
-                    />
-                  </div>  
-                  <div class="impact-content">
-                    <h4>Community Impact</h4>
-                    <p>
-                      Repaired a long-ago spoiled borehole for the people of Boaterigu community to have access to clean and safe water.
-                    </p>
-                    <ul class="impact-list">
-                      <li>
-                        <i class="fas fa-check-circle"></i> Free water accessibility for all
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Clean and safe water for all
-                        programs
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Borehole maintenance
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Improved health outcomes
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <div class="impact-card reverse">
-                  <div class="impact-image">
-                    <img
-                      src="assets/images/w1.jpg"
-                      alt="Environmental Sustainability"
-                    />
-                  </div>
-                  <div class="impact-content">
-                    <h4>Community Impact & Capacity Building</h4>
-                    <p>
-                      In 2025, the project made its first measurable community impact while acquiring basic production equipment to support local shea processing activities.
-                    </p>
-                    <ul class="impact-list">
-                      <li>
-                        <i class="fas fa-check-circle"></i> Organic farming
-                        methods
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Reforestation
-                        projects
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Eco-friendly
-                        packaging
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle"></i> Water conservation
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- OUR SUPPORTERS TAB -->
-            <div id="supporters-tab" class="tab-content">
-              <div class="supporters-intro">
-                <h3>Our Supporters & Partners</h3>
-                <p>The individuals and organizations who support our mission</p>
-              </div>
-
-              <div class="supporters-grid">
-
-                <div class="supporter-card animate-fade-in" style="animation-delay: 0.2s">
-                  <div class="supporter-image">
-                    <img src="assets/images/team/Mr.Obed Nyarko.jpg" alt="Mr. Obed Nyarko" loading="lazy">
-                  </div>
-                  <div class="supporter-info">
-                    <h4>Mr. Obed Nyarko</h4>
-                    <p class="supporter-role">Mentor & Conservation Expert</p>
-                    <p class="supporter-bio">
-                     Sir Obed provided financial support to the Naa-Wuni Vela Empowering Project in 2025, contributing significantly to the growth and progress of the project. His believe in our vision continues to motivate and encourage our team.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Partnership CTA -->
-              <div class="partnership-cta">
-                <h4>Want to Support Our Mission?</h4>
-                <p>Join our network of supporters and help empower more women and communities through sustainable shea production.</p>
-                <button class="cta-button primary" onclick="scrollToSection('contact')">
-                  <i class="fas fa-handshake"></i> Become a Supporter
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Get In Touch</span>
-          <h2 class="section-title">Contact Us</h2>
-          <p class="section-subtitle">We'd love to hear from you</p>
-        </div>
-
-        <div class="contact-content">
-          <div class="contact-info animate-fade-in">
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <h3>Our Location</h3>
-              <p>
-                Boaterigu, Bunkpurugu-Nakpanduri District<br />Northeast Region,
-                Ghana
-              </p>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-phone"></i>
-              </div>
-              <h3>Phone Number</h3>
-              <p>+233 (055) 655 9201</p>
-              <p>Available: Mon-Fri, 8AM-5PM GMT</p>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <h3>Email Address</h3>
-              <p>dobiastephen86@gmail.com</p>
-              <p>Response within 24 hours</p>
-            </div>
-
-            <div class="social-links">
-              <h4>Follow Us</h4>
-              <div class="social-icons">
-                <a href="#" class="social-icon facebook">
-                  <i class="fab fa-facebook-f"></i>
-                </a>
-                <a href="#" class="social-icon instagram">
-                  <i class="fab fa-instagram"></i>
-                </a>
-                <a href="#" class="social-icon twitter">
-                  <i class="fab fa-twitter"></i>
-                </a>
-                <a href="#" class="social-icon whatsapp">
-                  <i class="fab fa-whatsapp"></i>
-                </a>
-              </div>
+              <a class="c-item" href="tel:+233556559201" data-reveal style="--d: 0.06s">
+                <span class="c-ico"><i class="fa-solid fa-phone"></i></span>
+                <div><small>Phone number</small><strong>+233 (055) 655 9201</strong><span>Available Mon to Fri, 8AM to 5PM GMT</span></div>
+              </a>
+              <a class="c-item" href="mailto:dobiastephen86@gmail.com" data-reveal style="--d: 0.12s">
+                <span class="c-ico"><i class="fa-regular fa-envelope"></i></span>
+                <div><small>Email address</small><strong>dobiastephen86@gmail.com</strong><span>Response within 24 hours</span></div>
+              </a>
+              <a class="c-item" href="https://wa.me/233556559201" target="_blank" rel="noopener" data-reveal style="--d: 0.18s">
+                <span class="c-ico"><i class="fa-brands fa-whatsapp"></i></span>
+                <div><small>WhatsApp</small><strong>Chat with our team</strong><span>Fastest way to order</span></div>
+              </a>
             </div>
           </div>
 
-          <div class="contact-form animate-slide-up">
-            <form
-              id="contactForm"
-              action="https://formspree.io/f/mnjjgnpz"
-              method="POST"
-            >
+          <div class="form-card" data-reveal="right">
+            <form id="contactForm" action="https://formspree.io/f/mnjjgnpz" method="POST" novalidate>
               <input type="hidden" name="_next" value="index.html?success=true" />
               <input type="hidden" name="_subject" id="formSubject" value="" />
-              <div class="form-header">
-                <h3>Send us a message</h3>
-                <p id="formDescription">Fill out the form below and we'll respond promptly</p>
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <h3>Send us a message</h3>
+              <p class="form-desc" id="formDescription">Fill out the form below and we'll respond promptly.</p>
+              <div class="field">
+                <input type="text" id="name" name="name" placeholder=" " required autocomplete="name" />
+                <label for="name">Your full name</label>
               </div>
-
-              <div class="form-group">
-                <label for="name">
-                  <i class="fas fa-user"></i> Your Full Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Enter your full name"
-                  required
-                />
-              </div>
-
               <div class="form-row">
-                <div class="form-group">
-                  <label for="email">
-                    <i class="fas fa-envelope"></i> Email Address
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="your.email@example.com"
-                    required
-                  />
+                <div class="field">
+                  <input type="email" id="email" name="email" placeholder=" " required autocomplete="email" />
+                  <label for="email">Email address</label>
                 </div>
-
-                <div class="form-group">
-                  <label for="phone">
-                    <i class="fas fa-phone"></i> Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="+233 XX XXX XXXX"
-                  />
+                <div class="field">
+                  <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" />
+                  <label for="phone">Phone number (optional)</label>
                 </div>
               </div>
-
-              <div class="form-group">
-                <label for="message">
-                  <i class="fas fa-comment"></i> Your Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="Tell us about your needs or ask any questions..."
-                  rows="5"
-                  required
-                ></textarea>
-                <div class="char-counter">
-                  <span id="charCount">0</span>/500 characters
-                </div>
+              <div class="field">
+                <textarea id="message" name="message" placeholder=" " rows="5" maxlength="500" required></textarea>
+                <label for="message">Your message</label>
+                <span class="char-count" id="charCount">0 / 500</span>
               </div>
-
-              <div class="form-footer">
-                <button type="submit" class="submit-button">
-                  <i class="fas fa-paper-plane"></i> Send Message
-                  <div class="button-loading">
-                    <i class="fas fa-spinner fa-spin"></i>
-                  </div>
+              <div class="form-foot">
+                <p class="form-note"><i class="fa-solid fa-lock"></i> Your information is secure and private</p>
+                <button type="submit" class="btn btn-gold" data-magnetic>
+                  <span>Send message</span>
+                  <i class="fa-regular fa-paper-plane btn-label-icon"></i><span class="spinner"></span>
                 </button>
-                <p class="form-note">
-                  <i class="fas fa-lock"></i> Your information is secure and
-                  private
-                </p>
               </div>
             </form>
+            <div class="form-success" id="formSuccess" role="status">
+              <svg class="check-draw" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" /><path d="M30 52 L45 66 L71 37" />
+              </svg>
+              <h3>Message sent</h3>
+              <p>Thank you. We'll get back to you within 24 hours.</p>
+              <button class="btn btn-ghost btn-sm" id="formAgain" type="button">Send another</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- Footer Decorative Divider -->
-    <div class="footer-divider">
-      <div class="footer-divider-line"></div>
-      <div class="footer-divider-icon"><i class="fas fa-leaf"></i></div>
-      <div class="footer-divider-line"></div>
-    </div>
-
-    <!-- Footer -->
     <footer class="footer">
       <div class="container">
-        <div class="footer-content">
-          <!-- Logo ABOVE company name as requested -->
-          <div class="footer-brand">
-            <div class="footer-logo-container">
-              <img
-                src="assets/images/logo.jpeg"
-                alt="Naa-Wuni Vela Logo"
-                class="footer-logo"
-              />
-            </div>
-            <div class="company-info">
-              <h2 class="footer-company-name">Naa-Wuni Vela</h2>
-              <p class="company-tagline">Premium Natural Shea Butter</p>
-            </div>
+        <div class="footer-top">
+          <div>
+            <a href="#home" class="brand"><img src="assets/web/logo-mark.webp" alt="" width="38" height="38" /><span>Naa-Wuni Vela<small>Shea Project</small></span></a>
+            <p style="max-width: 320px">Premium natural shea butter, made by women in Boaterigu, North East Ghana.</p>
           </div>
-
-          <div class="footer-grid">
-            <div class="footer-column">
-              <h3>Quick Links</h3>
-              <ul class="footer-links">
-                <li>
-                  <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
-                </li>
-                <li>
-                  <a href="#products"
-                    ><i class="fas fa-chevron-right"></i> Products</a
-                  >
-                </li>
-                <li>
-                  <a href="#about"
-                    ><i class="fas fa-chevron-right"></i> About Us</a
-                  >
-                </li>
-                <li>
-                  <a href="#contact"
-                    ><i class="fas fa-chevron-right"></i> Contact</a
-                  >
-                </li>
-              </ul>
-            </div>
-
-            <div class="footer-column">
-              <h3>Our Products</h3>
-              <ul class="footer-links">
-                <li>
-                  <a href="#"
-                    ><i class="fas fa-chevron-right"></i> Pure Shea Butter</a
-                  >
-                </li>
-                <li>
-                  <a href="#"
-                    ><i class="fas fa-chevron-right"></i> Shea Butter With Fragrants</a
-                  >
-                </li>
-                <li>
-                  <a href="#"
-                    ><i class="fas fa-chevron-right"></i> Whipped Shea Butter</a
-                  >
-                </li>
-                <li>
-                  <a href="#"
-                    ><i class="fas fa-chevron-right"></i> Shea Soap With Essential Oils</a
-                  >
-                </li>
-                <li>
-                  <a href="#"><i class="fas fa-chevron-right"></i> Shea Soap (coming soon)</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="footer-column">
-              <h3>Contact Info</h3>
-              <div class="contact-info-footer">
-                <p><i class="fas fa-map-marker-alt"></i> Boaterigu, Ghana</p>
-                <p><i class="fas fa-phone"></i> +233 (055) 655 9201</p>
-                <p><i class="fas fa-envelope"></i> dobiastephen86@gmail.com</p>
-              </div>
-            </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#products">Shop</a></li>
+              <li><a href="#journey">Our craft</a></li>
+              <li><a href="#story">Our story</a></li>
+              <li><a href="#impact">Impact</a></li>
+              <li><a href="#team">Team</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Our products</h4>
+            <ul>
+              <li><a href="order.html?product=pure-shea-4kg">Pure Shea Butter (4kg)</a></li>
+              <li><a href="order.html?product=whipped-small">Whipped Shea, small</a></li>
+              <li><a href="order.html?product=whipped-medium">Whipped Shea, medium</a></li>
+              <li><a href="order.html?product=whipped-large">Whipped Shea, large</a></li>
+              <li>Shea Soap (coming soon)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>Boaterigu, Ghana</li>
+              <li><a href="tel:+233556559201">+233 (055) 655 9201</a></li>
+              <li><a href="mailto:dobiastephen86@gmail.com">dobiastephen86@gmail.com</a></li>
+              <li><a href="https://wa.me/233556559201" target="_blank" rel="noopener">WhatsApp us</a></li>
+            </ul>
           </div>
         </div>
-
+        <div class="footer-word" data-footer-word aria-hidden="true">Naa-Wuni Vela</div>
         <div class="footer-bottom">
-          <div class="copyright">
-            <p>&copy; 2026 Naa-Wuni Vela. All rights reserved.</p>
-          </div>
-          <div class="developer-credit">
-            <p>
-              <i class="fas fa-code"></i> Crafted with
-              <i class="fas fa-heart" style="color: #e74c3c"></i> by
-              <span class="dev-team">The Developers Team</span>
-            </p>
-          </div>
+          <span>&copy; <span data-year>2026</span> Naa-Wuni Vela. All rights reserved.</span>
+          <span>Crafted with <i class="fa-solid fa-heart" style="color: var(--earth)"></i> by The Developers Team</span>
         </div>
       </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop">
-      <i class="fas fa-arrow-up"></i>
-    </button>
+    <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-    <!-- JavaScript Files -->
-    <script src="js/video-handler.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/form.js"></script>
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Your bag" aria-hidden="true">
+      <div class="drawer-head">
+        <h3>Your bag</h3>
+        <button class="icon-btn" data-close-drawer aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <div class="total-row"><span>Total</span><strong id="drawerTotal">GHc 0.00</strong></div>
+        <small>You'll confirm delivery and payment with our team on WhatsApp.</small>
+        <a href="order.html" class="btn btn-gold" id="drawerCheckout">Continue to order <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </aside>
 
-    <!-- AI Assistant -->
+    <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+      <div class="modal-card">
+        <button class="icon-btn modal-close" data-close-modal aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-stage" id="qvStage"></div>
+        <div class="modal-body" id="qvBody"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
     <script src="js/ai-assistant.js"></script>
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6a55a19a34f51a1d4ab7aef6/1jtf7uh68';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-    })();
+      var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+      (function () {
+        var s1 = document.createElement("script"),
+          s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/6a55a19a34f51a1d4ab7aef6/1jtf7uh68";
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        s0.parentNode.insertBefore(s1, s0);
+      })();
     </script>
     <!--End of Tawk.to Script-->
   </body>

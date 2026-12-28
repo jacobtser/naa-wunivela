@@ -43,7 +43,7 @@
     },
     {
       keywords: ["contact", "phone", "email", "call", "reach", "message", "get in touch", "address", "location"],
-      answer: "You can reach us through:<br><br>📍 <strong>Location:</strong> Boaterigu, Bunkpurugu-Nakpanduri District, Northeast Region, Ghana<br>📞 <strong>Phone:</strong> +233 (055) 655 9201 (Mon-Fri, 8AM-5PM GMT)<br>📧 <strong>Email:</strong> dobiastephen86@gmail.com (Response within 24 hours)<br><br>You can also use the <a href='#contact' style='color: var(--primary-color); text-decoration: underline;'>contact form</a> on our website."
+      answer: "You can reach us through:<br><br>📍 <strong>Location:</strong> Boaterigu, Bunkpurugu-Nakpanduri District, Northeast Region, Ghana<br>📞 <strong>Phone:</strong> +233 (055) 655 9201 (Mon-Fri, 8AM-5PM GMT)<br>📧 <strong>Email:</strong> dobiastephen86@gmail.com (Response within 24 hours)<br><br>You can also use the <a href='index.html#contact' style='color: var(--primary-color); text-decoration: underline;'>contact form</a> on our website."
     },
     {
       keywords: ["story", "history", "how it started", "beginning", "founded", "journey", "timeline", "background"],
@@ -67,7 +67,7 @@
     },
     {
       keywords: ["supporter", "partner", "sponsor", "donor", "support us", "become a supporter", "partnership"],
-      answer: "Our supporters include <strong>Mr. Obed Nyarko</strong> — a Mentor & Conservation Expert who provided financial support in 2025.<br><br>Want to support our mission? <a href='#contact' style='color: var(--primary-color); text-decoration: underline;'>Contact us</a> to become a partner and help empower more women and communities through sustainable shea production."
+      answer: "Our supporters include <strong>Mr. Obed Nyarko</strong> — a Mentor & Conservation Expert who provided financial support in 2025.<br><br>Want to support our mission? <a href='index.html#contact' style='color: var(--primary-color); text-decoration: underline;'>Contact us</a> to become a partner and help empower more women and communities through sustainable shea production."
     },
     {
       keywords: ["testimonial", "review", "what people say", "customer review", "feedback", "rating"],
