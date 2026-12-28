@@ -2904,3 +2904,9 @@ a.c-item:hover {
 .co-item.is-in {
   transition-delay: 0s;
 }
+.products-head .section-head {
+  flex: 1 1 560px;
+}
+.products-head .section-lead {
+  flex: 0 1 420px;
+}
