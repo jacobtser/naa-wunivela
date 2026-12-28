@@ -15,7 +15,6 @@ export const CONFIG = {
   youtubeId: "7XmZUcGAlCU",
   currency: "GHc",
   cartKey: "nwv_cart_v1",
-  tawk: "https://embed.tawk.to/6a55a19a34f51a1d4ab7aef6/1jtf7uh68",
 } as const;
 
 export type ProductFamily = "pure" | "whipped";
