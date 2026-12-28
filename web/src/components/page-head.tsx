@@ -23,9 +23,9 @@ export function PageHead({ eyebrow, title, accent, lead, crumb }: { eyebrow: str
         <h1 className="mt-3 font-display text-[clamp(2.4rem,5.4vw,4.4rem)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
           <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
             <motion.span className="inline-block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.05, ease: EASE }}>
-              {title}{" "}
+              {title}
             </motion.span>
-          </span>
+          </span>{" "}
           <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
             <motion.span className="gold-text inline-block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.15, ease: EASE }}>
               {accent}

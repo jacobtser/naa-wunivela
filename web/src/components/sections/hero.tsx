@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Heart, Mail, Play, Store, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
 import { OLD_HASHES } from "@/lib/nav";
 import { VideoModal } from "../video-modal";
@@ -30,18 +30,20 @@ const COMPARTMENTS = [
 function Words({ text, delay, className }: { text: string; delay: number; className?: string }) {
   return (
     <span className={"block " + (className ?? "")}>
-      {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "105%", rotate: 4 }}
-            animate={{ y: "0%", rotate: 0 }}
-            transition={{ duration: 0.95, delay: delay + i * 0.08, ease: EASE }}
-          >
-            {w}
-            {i < text.split(" ").length - 1 ? " " : ""}
-          </motion.span>
-        </span>
+      {text.split(" ").map((w, i, all) => (
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <motion.span
+              className="inline-block"
+              initial={{ y: "105%", rotate: 4 }}
+              animate={{ y: "0%", rotate: 0 }}
+              transition={{ duration: 0.95, delay: delay + i * 0.08, ease: EASE }}
+            >
+              {w}
+            </motion.span>
+          </span>
+          {i < all.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </span>
   );
@@ -84,7 +86,7 @@ export function Hero() {
       <motion.div
         aria-hidden
         className="absolute inset-0 -z-10"
-        animate={{ opacity: s.photo ? 1 : 0.55 }}
+        animate={{ opacity: s.photo ? 1 : 0.8 }}
         transition={{ duration: 1.4 }}
         style={{ background: "radial-gradient(ellipse 70% 62% at 50% 46%, rgba(251,247,239,0.92) 0%, rgba(251,247,239,0.78) 45%, rgba(251,247,239,0.35) 100%)" }}
       />
