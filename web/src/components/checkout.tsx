@@ -85,22 +85,21 @@ export function Checkout() {
   const steps = ["Choose your shea", "Your details", "Confirm on WhatsApp"];
 
   return (
-    <section className="relative pb-24 pt-32 sm:pt-40">
+    <section className="relative pb-20 pt-28 sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-0 -z-10 size-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(232,189,85,0.3),transparent)] blur-2xl" />
       <div className="container-x">
-        <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-ink-2 transition hover:text-gold-deep">
+        <Link href="/" className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink-2 transition hover:text-gold-deep">
           <ArrowLeft className="size-4" /> Back to the shop
         </Link>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow">Checkout</span>
-            <h1 className="display mt-4 text-[clamp(2.8rem,6.5vw,5.6rem)]">
-              <SplitWords text="Your order" onLoad />
-              <SplitWords text=" of pure shea" onLoad delay={0.2} italicFrom={0} />
+            <h1 className="display mt-4 text-[clamp(2.4rem,5vw,4.2rem)]">
+              <SplitWords text="Your order" onLoad italicFrom={1} />
             </h1>
           </div>
           {/* steps */}
-          <ol className="flex flex-wrap gap-2" aria-label="Order steps">
+          <ol className="flex flex-wrap gap-2 xl:flex-nowrap" aria-label="Order steps">
             {steps.map((s, i) => {
               const n = i + 1;
               const state = n < step ? "done" : n === step ? "now" : "next";
@@ -116,7 +115,7 @@ export function Checkout() {
           </ol>
         </div>
 
-        <form ref={formRef} onSubmit={submit} noValidate className="mt-14 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+        <form ref={formRef} onSubmit={submit} noValidate className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
           <div className="flex flex-col gap-8">
             {/* products */}
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: EASE }} className="card p-6 sm:p-8">

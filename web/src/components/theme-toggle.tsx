@@ -6,12 +6,17 @@ import { CONFIG } from "@/lib/data";
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
-  useEffect(() => setDark(document.documentElement.dataset.theme === "dark"), []);
+  useEffect(() => {
+    const t = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    document.body.dataset.theme = t; // the chat assistant follows the body's theme
+    setDark(t === "dark");
+  }, []);
   const flip = () => {
     const next = !dark;
     setDark(next);
     const t = next ? "dark" : "light";
     document.documentElement.dataset.theme = t;
+    document.body.dataset.theme = t;
     try {
       localStorage.setItem(CONFIG.themeKey, t);
     } catch {}

@@ -20,6 +20,7 @@
   --leaf: #3f7d3a;
   --leaf-deep: #1f4a25;
   --ember: #d8612b;
+  --primary-color: var(--gold);
   --shadow: 0 1px 2px rgb(36 22 13 / 0.04), 0 12px 40px -12px rgb(36 22 13 / 0.18);
   --shadow-lg: 0 2px 4px rgb(36 22 13 / 0.04), 0 30px 80px -20px rgb(36 22 13 / 0.3);
   color-scheme: light;
