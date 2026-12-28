@@ -67,10 +67,10 @@ export function Header({ home = true }: { home?: boolean }) {
           }
         >
           <Link href="/" className="group flex items-center gap-2.5" aria-label="Naa-Wuni Vela home">
-            <span className="grid size-11 place-items-center rounded-full bg-surface shadow-[0_4px_14px_-6px_rgba(36,22,13,.35)] ring-1 ring-gold/40 transition-transform duration-500 group-hover:rotate-[-8deg]">
-              <Img src="/images/logo-mark.webp" alt="" className="h-9 w-auto" loading="eager" />
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface sm:size-11 shadow-[0_4px_14px_-6px_rgba(36,22,13,.35)] ring-1 ring-gold/40 transition-transform duration-500 group-hover:rotate-[-8deg]">
+              <Img src="/images/logo-mark.webp" alt="" className="h-8 w-auto sm:h-9" loading="eager" />
             </span>
-            <span className="font-display text-[1.35rem] font-extrabold leading-none tracking-tight text-ink">
+            <span className="whitespace-nowrap font-display text-[1.15rem] font-extrabold leading-none tracking-tight text-ink sm:text-[1.35rem]">
               Naa-Wuni <span className="gold-text italic">Vela</span>
             </span>
           </Link>

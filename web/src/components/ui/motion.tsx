@@ -139,7 +139,7 @@ export function Magnetic({ children, strength = 0.3, className }: { children: Re
   return (
     <motion.div
       ref={ref}
-      className={"inline-block " + (className ?? "")}
+      className={className ?? "inline-block"}
       style={{ x: sx, y: sy }}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse" || !ref.current) return;
