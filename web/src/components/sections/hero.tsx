@@ -1,11 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Heart, Mail, Play, Store, Users } from "lucide-react";
+import { ArrowRight, Play, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
+import { cart } from "@/lib/cart";
+import { PRODUCTS, money } from "@/lib/data";
+import { useUI } from "../providers";
 import { OLD_HASHES } from "@/lib/nav";
 import { VideoModal } from "../video-modal";
 import { EASE } from "../ui/motion";
@@ -20,12 +23,6 @@ const SLIDES = [
 ];
 const SLIDE_MS = 6000;
 
-const COMPARTMENTS = [
-  { href: "/products/", icon: Store, title: "Our products", text: "Pure and whipped shea, from GHc 25" },
-  { href: "/about/#story", icon: Heart, title: "Our story", text: "How a vision became shea, since 2023" },
-  { href: "/about/#team", icon: Users, title: "Our team", text: "The people behind every jar" },
-  { href: "/contact/", icon: Mail, title: "Contact us", text: "Call, WhatsApp or send a message" },
-];
 
 function Words({ text, delay, className }: { text: string; delay: number; className?: string }) {
   return (
@@ -46,6 +43,34 @@ function Words({ text, delay, className }: { text: string; delay: number; classN
         </Fragment>
       ))}
     </span>
+  );
+}
+
+function TopProduct({ id }: { id: string }) {
+  const { toast, fly } = useUI();
+  const p = PRODUCTS.find((x) => x.id === id)!;
+  return (
+    <div className="group flex h-full items-center gap-3 rounded-[18px] border border-line/70 bg-white p-2.5 transition duration-500 ease-out-expo hover:-translate-y-1 hover:border-gold hover:shadow-[0_16px_30px_-18px_rgba(36,22,13,0.5)]">
+      <Link href={`/order/?product=${p.id}`} className="size-16 shrink-0 overflow-hidden rounded-xl bg-white" aria-label={`Order ${p.name}, ${p.size}`}>
+        <img src={asset(p.image)} alt="" className={"size-full transition-transform duration-700 group-hover:scale-110 " + (p.family === "whipped" ? "object-contain" : "object-cover")} />
+      </Link>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[0.95rem] font-bold leading-tight">{p.family === "pure" ? "Pure Shea Butter" : "Whipped Shea"}</p>
+        <p className="text-xs text-muted">{p.size}</p>
+        <p className="mt-0.5 font-display text-[1.05rem] font-extrabold text-gold-deep">{money(p.price)}</p>
+      </div>
+      <button
+        onClick={(e) => {
+          cart.add(p.id);
+          fly(e.currentTarget.parentElement?.querySelector("img") ?? null, asset(p.image));
+          toast(`${p.name} (${p.size}) added to your bag`);
+        }}
+        aria-label={`Add ${p.name}, ${p.size} to your bag`}
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-cocoa text-cream transition hover:scale-110 hover:bg-gold hover:text-cocoa"
+      >
+        <Plus className="size-4" />
+      </button>
+    </div>
   );
 }
 
@@ -135,32 +160,29 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* compartments: on a big screen people see where to go; on a phone the menu does this */}
+      {/* top products: on a big screen people see them straight away; on a phone "Shop now" and the menu lead there */}
       <div className="container-x relative pb-6 lg:pb-8">
-        <motion.ul
-          initial="hide"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 1.3 } } }}
-          className="hidden grid-cols-4 gap-4 lg:grid"
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
+          className="hidden items-stretch gap-3 rounded-[26px] border border-white/70 bg-white/65 p-3 shadow-[0_24px_60px_-30px_rgba(36,22,13,0.55)] backdrop-blur-xl lg:flex"
         >
-          {COMPARTMENTS.map((c) => (
-            <motion.li key={c.href} variants={{ hide: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>
-              <Link
-                href={c.href}
-                className="group flex h-full items-center gap-4 rounded-[22px] border border-white/70 bg-white/70 p-4 shadow-[0_18px_40px_-24px_rgba(36,22,13,0.5)] backdrop-blur-xl transition duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-gold hover:bg-white"
-              >
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#f3d98c] to-gold-deep text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                  <c.icon className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1 text-left">
-                  <span className="block font-display text-lg font-extrabold leading-tight text-ink">{c.title}</span>
-                  <span className="block text-sm leading-snug text-muted">{c.text}</span>
-                </span>
-                <ArrowRight className="size-5 shrink-0 -translate-x-1 text-gold-deep transition-transform duration-500 group-hover:translate-x-1" />
-              </Link>
-            </motion.li>
-          ))}
-        </motion.ul>
+          <div className="flex w-44 shrink-0 flex-col justify-center px-3">
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold-deep">Top products</p>
+            <p className="mt-1 font-display text-xl font-extrabold leading-tight">Pure and whipped shea</p>
+            <Link href="/products/" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-gold-deep hover:underline">
+              See all <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+          <ul className="grid flex-1 grid-cols-4 gap-3">
+            {PRODUCTS.map((p) => (
+              <li key={p.id}>
+                <TopProduct id={p.id} />
+              </li>
+            ))}
+          </ul>
+        </motion.div>
 
         <div className="mt-5 flex justify-center gap-2" role="group" aria-label="Pictures">
           {SLIDES.map((sl, i) => (
