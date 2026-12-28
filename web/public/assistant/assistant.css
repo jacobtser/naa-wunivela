@@ -41,9 +41,10 @@
   --ai-shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.6);
 }
 
-#ai-assistant-widget *,
-#ai-assistant-widget *::before,
-#ai-assistant-widget *::after {
+/* :where() keeps this reset from outranking the component rules below */
+:where(#ai-assistant-widget) *,
+:where(#ai-assistant-widget) *::before,
+:where(#ai-assistant-widget) *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
