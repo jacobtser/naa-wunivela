@@ -113,7 +113,7 @@ export function Hero() {
         className="absolute inset-0 -z-10"
         animate={{ opacity: s.photo ? 1 : 0.7 }}
         transition={{ duration: 1.4 }}
-        style={{ background: "radial-gradient(ellipse 70% 62% at 50% 46%, rgba(251,247,239,0.92) 0%, rgba(251,247,239,0.78) 45%, rgba(251,247,239,0.35) 100%)" }}
+        style={{ background: "radial-gradient(ellipse 75% 60% at 50% 46%, rgba(251,247,239,0.95) 0%, rgba(251,247,239,0.84) 50%, rgba(251,247,239,0.45) 100%), linear-gradient(rgba(251,247,239,0.25), rgba(251,247,239,0.25))" }}
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-bg/90 to-transparent" />
 
@@ -127,7 +127,7 @@ export function Hero() {
           <span className="size-1.5 rounded-full bg-leaf" /> Handmade in Boaterigu, North East Ghana
         </motion.p>
 
-        <h1 className="font-display text-[clamp(3rem,9vw,7.2rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink">
+        <h1 className="font-display text-[clamp(3.2rem,11vw,7.2rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink">
           <Words text="God Is Good" delay={0.15} />
           <Words text="& So Is Our Shea" delay={0.4} className="gold-text pb-1" />
         </h1>

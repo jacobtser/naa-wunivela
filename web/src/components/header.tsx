@@ -37,7 +37,7 @@ export function Header() {
       <header
         className={
           "fixed inset-x-0 top-0 z-[80] transition-[background-color,box-shadow,backdrop-filter] duration-500 " +
-          (solid || open ? "bg-bg/85 shadow-[0_8px_30px_-16px_rgba(36,22,13,0.35)] backdrop-blur-xl" : "bg-transparent")
+          (solid || open ? "bg-bg/85 shadow-[0_8px_30px_-16px_rgba(36,22,13,0.35)] backdrop-blur-xl" : "bg-bg/55 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none")
         }
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-4 lg:h-[88px]">
