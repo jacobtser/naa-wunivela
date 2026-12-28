@@ -620,10 +620,10 @@ em,
   transition: transform 0.5s var(--ease), opacity 0.3s;
 }
 .menu-open .menu-btn span:first-child {
-  transform: translateY(2.9px) rotate(45deg);
+  transform: translateY(4.9px) rotate(45deg);
 }
 .menu-open .menu-btn span:last-child {
-  transform: translateY(-2.9px) rotate(-45deg);
+  transform: translateY(-4.9px) rotate(-45deg);
 }
 
 .mobile-menu {
@@ -2941,4 +2941,7 @@ a.c-item:hover {
   position: relative;
   inset: auto;
   grid-area: 1 / 1;
+}
+[data-theme="dark"] .spin-badge {
+  color: var(--gold-2);
 }
