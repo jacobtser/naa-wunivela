@@ -88,8 +88,8 @@ export function Checkout() {
     <section className="relative pb-20 pt-28 sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-0 -z-10 size-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(232,189,85,0.3),transparent)] blur-2xl" />
       <div className="container-x">
-        <Link href="/" className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink-2 transition hover:text-gold-deep">
-          <ArrowLeft className="size-4" /> Back to the shop
+        <Link href="/products/" className="mb-6 inline-flex items-center gap-2 text-sm font-bold text-ink-2 transition hover:text-gold-deep">
+          <ArrowLeft className="size-4" /> Back to products
         </Link>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
@@ -264,8 +264,8 @@ export function Checkout() {
               <a href={done.waUrl} target="_blank" rel="noopener noreferrer" className="btn mt-7 w-full bg-[#25d366] text-white hover:bg-[#1ebe5b]">
                 <MessageCircle className="size-5" /> Continue on WhatsApp
               </a>
-              <Link href="/" className="btn-ghost mt-3 w-full">
-                Back to the shop
+              <Link href="/products/" className="btn-ghost mt-3 w-full">
+                Back to products
               </Link>
             </motion.div>
           </motion.div>

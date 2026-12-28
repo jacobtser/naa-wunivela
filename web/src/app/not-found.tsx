@@ -10,7 +10,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-ink-2">The page you were looking for isn&apos;t here.</p>
         <Link href="/" className="btn-gold mt-8">
-          Back to the shop
+          Back to the home page
         </Link>
       </div>
     </main>
