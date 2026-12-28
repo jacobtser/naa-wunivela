@@ -2910,3 +2910,21 @@ a.c-item:hover {
 .products-head .section-lead {
   flex: 0 1 420px;
 }
+/* journey fits any screen height */
+.journey:not(.is-static) .journey-sticky {
+  padding-top: calc(var(--nav-h) * 0.6);
+}
+.journey:not(.is-static) .step-img {
+  aspect-ratio: auto;
+  height: clamp(220px, 48vh, 470px);
+}
+.journey:not(.is-static) .journey-head {
+  margin-bottom: clamp(18px, 3vh, 40px);
+}
+.journey:not(.is-static) .journey-progress {
+  margin-top: clamp(18px, 3vh, 40px);
+}
+.journey:not(.is-static) .step {
+  flex-basis: clamp(260px, 26vw, 360px);
+  gap: 12px;
+}

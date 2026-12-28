@@ -314,7 +314,10 @@
         return;
       }
       section.classList.remove("is-static");
-      distance = Math.max(0, track.scrollWidth - window.innerWidth);
+      const steps = track.querySelectorAll(".step");
+      const last = steps[steps.length - 1];
+      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 24;
+      distance = last ? Math.max(0, last.offsetLeft + last.offsetWidth + padL - window.innerWidth) : 0;
       pin.style.height = window.innerHeight + distance + "px";
       update();
     }
@@ -377,7 +380,7 @@
     const card = $("#storyVideo");
     if (!card) return;
     const id = D.CONFIG.youtubeId;
-    card.style.backgroundImage = `url(https://img.youtube.com/vi/${id}/maxresdefault.jpg)`;
+    card.style.backgroundImage = `url(assets/web/training-session.webp)`;
     const play = () => {
       if (card.dataset.playing) return;
       card.dataset.playing = "1";
