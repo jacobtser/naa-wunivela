@@ -15,7 +15,6 @@ export const CONFIG = {
   youtubeId: "7XmZUcGAlCU",
   currency: "GHc",
   cartKey: "nwv_cart_v1",
-  themeKey: "naawuni_theme",
   tawk: "https://embed.tawk.to/6a55a19a34f51a1d4ab7aef6/1jtf7uh68",
 } as const;
 
@@ -253,22 +252,6 @@ export const IMPACT_AREAS = [
     points: ["Organic farming methods", "Reforestation projects", "Eco-friendly packaging", "Water conservation"],
     image: "/images/processing-basins.webp",
   },
-];
-
-export const PROCESS_STEPS = [
-  { title: "Gathered", text: "Shea nuts are collected from the trees around our community in the North East Region.", image: "/images/step-nuts.webp" },
-  { title: "Sorted", text: "The women spread, dry and sort the nuts by hand, keeping only the best.", image: "/images/step-sorting.webp" },
-  { title: "Pounded", text: "Kernels are crushed and ground into a rich paste, the way it has been done for generations.", image: "/images/step-pounding.webp" },
-  { title: "Kneaded", text: "Together in the yard, the paste is kneaded with water until the butter rises.", image: "/images/step-kneading.webp" },
-  { title: "Cooked", text: "The butter is gently heated and cleaned so only the pure oil remains.", image: "/images/step-cooking.webp" },
-  { title: "Ready for you", text: "Set, whipped or packed into tubs, and sent to you with love from Boaterigu.", image: "/images/shea-leaf.webp" },
-];
-
-export const BENEFITS = [
-  { title: "Skin care", text: "Softens and moisturises dry skin, naturally." },
-  { title: "Hair care", text: "Perfect for hair and scalp, from root to tip." },
-  { title: "Nothing added", text: "Raw, unrefined Grade A shea with no additives." },
-  { title: "Fair and local", text: "Every jar supports the women of Boaterigu." },
 ];
 
 export function findProduct(id: string | null | undefined): Product | null {

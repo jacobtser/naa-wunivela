@@ -3,8 +3,6 @@
 @import "@fontsource-variable/playfair-display/wght-italic.css";
 @import "@fontsource-variable/plus-jakarta-sans";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* ---------- design tokens ---------- */
 :root {
   --bg: #fbf7ef;
@@ -24,20 +22,6 @@
   --shadow: 0 1px 2px rgb(36 22 13 / 0.04), 0 12px 40px -12px rgb(36 22 13 / 0.18);
   --shadow-lg: 0 2px 4px rgb(36 22 13 / 0.04), 0 30px 80px -20px rgb(36 22 13 / 0.3);
   color-scheme: light;
-}
-[data-theme="dark"] {
-  --bg: #120c08;
-  --bg-2: #1b130d;
-  --surface: #221811;
-  --ink: #f6eee2;
-  --ink-2: #e2d5c3;
-  --muted: #b09c88;
-  --line: #3a2c21;
-  --gold: #e0bd62;
-  --gold-deep: #e8c877;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 40px -12px rgb(0 0 0 / 0.6);
-  --shadow-lg: 0 30px 80px -20px rgb(0 0 0 / 0.7);
-  color-scheme: dark;
 }
 
 @theme {
@@ -81,10 +65,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 96px;
+  scroll-behavior: smooth;
 }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
 
 body {
   background: var(--bg);
@@ -93,7 +75,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-  transition: background-color 0.5s ease, color 0.5s ease;
 }
 ::selection { background: var(--gold); color: #1a0f08; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
@@ -182,14 +163,12 @@ img { user-select: none; -webkit-user-drag: none; }
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-[data-theme="dark"] .grain::before { opacity: 0.07; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
 /* product photos sit on white studio backgrounds: blend them into the cream card */
 .studio { mix-blend-mode: multiply; }
-[data-theme="dark"] .studio { mix-blend-mode: normal; }
 
 /* chat assistant: move it to the left so it never covers the bag button */
 #aiAssistantToggle, .ai-assistant-toggle { z-index: 70 !important; }

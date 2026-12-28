@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/data";
 import { sendMessage } from "@/lib/orders";
 import { useUI } from "../providers";
-import { Reveal, SectionHead } from "../ui/motion";
+import { Reveal } from "../ui/motion";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
@@ -17,30 +17,30 @@ function check(f: { name: string; email: string; message: string }): Errors {
   return e;
 }
 
+const TOPICS: Record<string, { subject: string; message: string }> = {
+  story: { subject: "My Naa-Wuni Vela story", message: "Hello! I'd like to share my experience with Naa-Wuni Vela: " },
+  supporter: { subject: "Becoming a supporter", message: "Hello! I would love to support the Naa-Wuni Vela project. Please tell me how I can help." },
+};
+
 export function Contact() {
-  const { toast, lenis } = useUI();
+  const { toast } = useUI();
   const [f, setF] = useState({ name: "", email: "", phone: "", message: "", _gotcha: "" });
   const [subject, setSubject] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const msgRef = useRef<HTMLTextAreaElement>(null);
 
-  // Other sections can prefill the form ("Share your story", "Become a supporter", soap launch).
+  // Links like /contact/?topic=story fill in the form ("Share your story", "Become a supporter").
   useEffect(() => {
-    const on = (ev: Event) => {
-      const d = (ev as CustomEvent<{ subject: string; message: string }>).detail;
-      setSubject(d.subject);
-      setF((x) => ({ ...x, message: d.message }));
-      setState("idle");
-      const el = document.getElementById("contact");
-      const l = lenis();
-      if (el) l ? l.scrollTo(el, { offset: -80 }) : el.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => msgRef.current?.focus({ preventScroll: true }), 900);
-    };
-    window.addEventListener("nwv:prefill", on);
-    if (new URLSearchParams(location.search).get("success") === "true") setState("sent");
-    return () => window.removeEventListener("nwv:prefill", on);
-  }, [lenis]);
+    const q = new URLSearchParams(location.search);
+    const t = TOPICS[q.get("topic") ?? ""];
+    if (t) {
+      setSubject(t.subject);
+      setF((x) => ({ ...x, message: t.message }));
+      setTimeout(() => msgRef.current?.focus({ preventScroll: true }), 600);
+    }
+    if (q.get("success") === "true") setState("sent");
+  }, []);
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const v = k === "message" ? e.target.value.slice(0, 500) : e.target.value;
@@ -83,11 +83,10 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="bg-bg-2 py-16 sm:py-20">
-      <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+    <section id="contact" className="pb-16 sm:pb-20">
+      <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
         <div>
-          <SectionHead eyebrow="Get in touch" title="Let's talk shea" italicFrom={1} lead="We'd love to hear from you, whether it is an order, a partnership or your story." />
-          <ul className="mt-8 flex flex-col gap-2.5">
+          <ul className="flex flex-col gap-2.5">
             {items.map((it, i) => {
               const Inner = (
                 <>

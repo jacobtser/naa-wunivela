@@ -1,6 +1,5 @@
 "use client";
 
-import Lenis from "lenis";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Info } from "lucide-react";
 import {
@@ -29,7 +28,6 @@ interface UI {
   toast: (text: string, tone?: Toast["tone"]) => void;
   /** Animate a product image flying into the bag button. */
   fly: (from: HTMLElement | null, src: string) => void;
-  lenis: () => Lenis | null;
 }
 
 const Ctx = createContext<UI | null>(null);
@@ -43,35 +41,12 @@ export function Providers({ children }: { children: ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [quick, setQuick] = useState<Product | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const lenisRef = useRef<Lenis | null>(null);
-
-  // Smooth scrolling, off for people who ask for less motion.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({
-      duration: 1.1,
-      anchors: { offset: -88 },
-      autoRaf: true,
-      // let the chat assistant and Tawk scroll on their own
-      prevent: (node) => !!node.closest?.("#ai-assistant-widget, iframe"),
-    });
-    lenisRef.current = lenis;
-    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-    return () => {
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
   // Stop the page scrolling under an open drawer or dialog.
   useEffect(() => {
     const locked = cartOpen || !!quick;
-    const l = lenisRef.current;
     if (locked) {
-      l?.stop();
       document.documentElement.style.overflow = "hidden";
     } else {
-      l?.start();
       document.documentElement.style.overflow = "";
     }
   }, [cartOpen, quick]);
@@ -133,7 +108,6 @@ export function Providers({ children }: { children: ReactNode }) {
       closeQuick: () => setQuick(null),
       toast,
       fly,
-      lenis: () => lenisRef.current,
     }),
     [cartOpen, quick, toast, fly],
   );

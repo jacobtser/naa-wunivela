@@ -1,13 +1,14 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, MessageSquareHeart, Quote, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageSquareHeart, Star } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { TESTIMONIALS } from "@/lib/data";
-import { EASE, Reveal } from "../ui/motion";
+import { EASE } from "../ui/motion";
 
 const DURATION = 7000;
 
-export function Voices() {
+export function Testimonials() {
   const [[i, dir], set] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
   const n = TESTIMONIALS.length;
@@ -21,14 +22,13 @@ export function Voices() {
 
   const t = TESTIMONIALS[i];
   return (
-    <section id="reviews" className="relative overflow-hidden py-16 sm:py-20" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-      <Quote aria-hidden className="pointer-events-none absolute -left-6 top-6 size-44 -scale-x-100 text-gold/15" strokeWidth={1} />
-      <div className="container-x relative">
-        <Reveal className="text-center">
-          <span className="eyebrow">What our customers say</span>
-        </Reveal>
+    <div id="reviews" className="relative" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <div className="relative">
+        <h3 className="text-center font-display text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold">
+          What our <span className="gold-text">customers say</span>
+        </h3>
 
-        <div className="relative mx-auto mt-6 grid min-h-[250px] max-w-4xl place-items-center sm:min-h-[210px]">
+        <div className="relative mx-auto mt-5 grid min-h-[230px] max-w-3xl place-items-center sm:min-h-[190px]">
           <AnimatePresence mode="wait" custom={dir}>
             <motion.figure
               key={i}
@@ -51,7 +51,7 @@ export function Voices() {
                   <Star key={k} className="size-5 fill-current" />
                 ))}
               </div>
-              <blockquote className="mt-5 font-display text-[clamp(1.3rem,2.4vw,2rem)] font-semibold leading-[1.3] text-ink">
+              <blockquote className="mt-5 font-display text-[clamp(1.15rem,2vw,1.6rem)] font-semibold leading-[1.3] text-ink">
                 &ldquo;{t.text}&rdquo;
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
@@ -90,24 +90,16 @@ export function Voices() {
           </button>
         </div>
 
-        <Reveal className="mx-auto mt-10 flex max-w-3xl flex-col items-center justify-between gap-5 rounded-[28px] border border-line bg-surface p-6 text-center sm:flex-row sm:text-left">
+        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-between gap-5 rounded-[24px] border border-line bg-bg p-6 text-center sm:flex-row sm:text-left">
           <div>
             <h3 className="font-display text-2xl font-extrabold">Share your experience</h3>
             <p className="text-ink-2">We&apos;d love to hear from you! Share how Naa-Wuni Vela has impacted you.</p>
           </div>
-          <a
-            href="#contact"
-            onClick={() =>
-              window.dispatchEvent(
-                new CustomEvent("nwv:prefill", { detail: { subject: "My Naa-Wuni Vela story", message: "Hello! I'd like to share my experience with Naa-Wuni Vela: " } }),
-              )
-            }
-            className="btn-gold shrink-0"
-          >
+          <Link href="/contact/?topic=story" className="btn-gold shrink-0">
             <MessageSquareHeart className="size-4" /> Share your story
-          </a>
-        </Reveal>
+          </Link>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

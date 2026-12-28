@@ -2,14 +2,11 @@
 import { motion } from "motion/react";
 import { ArrowUp, Heart } from "lucide-react";
 import Link from "next/link";
-import { BASE } from "@/lib/asset";
 import { CONTACT, PRODUCTS } from "@/lib/data";
-import { useUI } from "./providers";
+import { PAGES } from "@/lib/nav";
 import { Img } from "./ui/img";
 
-export function Footer({ home = true }: { home?: boolean }) {
-  const { lenis } = useUI();
-  const h = (id: string) => (home ? `#${id}` : `${BASE}/#${id}`);
+export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-cocoa pt-14 text-cream">
       <div className="container-x">
@@ -31,17 +28,11 @@ export function Footer({ home = true }: { home?: boolean }) {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-honey">Explore</h4>
             <ul className="mt-5 flex flex-col gap-3 text-cream/80">
-              {[
-                ["home", "Home"],
-                ["shop", "Shop"],
-                ["about", "About us"],
-                ["reviews", "Reviews"],
-                ["contact", "Contact"],
-              ].map(([id, l]) => (
-                <li key={id}>
-                  <a href={h(id)} className="transition hover:text-honey">
-                    {l}
-                  </a>
+              {PAGES.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="transition hover:text-honey">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -94,8 +85,7 @@ export function Footer({ home = true }: { home?: boolean }) {
           </p>
           <button
             onClick={() => {
-              const l = lenis();
-              l ? l.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" });
+              window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="grid size-12 place-items-center rounded-full border border-honey/40 text-honey transition hover:-translate-y-1 hover:bg-honey hover:text-cocoa"
             aria-label="Back to top"

@@ -1,252 +1,174 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowDown, Play, Plus, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { cart } from "@/lib/cart";
-import { TEAM, findProduct } from "@/lib/data";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, Heart, Mail, Play, Store, Users } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
-import { useUI } from "../providers";
+import { OLD_HASHES } from "@/lib/nav";
 import { VideoModal } from "../video-modal";
-import { Img } from "../ui/img";
-import { EASE, Magnetic, SplitWords } from "../ui/motion";
+import { EASE } from "../ui/motion";
 
 const SLIDES = [
-  { src: "/images/hero-jar.webp", alt: "A jar of Naa-Wuni Vela shea butter among shea nuts and leaves" },
-  { src: "/images/woman-pan.webp", alt: "A smiling woman from the collective carrying a basin on her head" },
-  { src: "/images/hero-tin.webp", alt: "A golden tin of whipped shea butter" },
-  { src: "/images/women-group.webp", alt: "The women of the Naa-Wuni Vela collective" },
+  { src: "/images/hero-25.webp", alt: "A cork-topped jar of Naa-Wuni Vela shea butter", photo: false },
+  { src: "/images/hero-w.webp", alt: "The women of the collective meeting in Boaterigu", photo: true },
+  { src: "/images/hero-40.webp", alt: "A jar of Naa-Wuni Vela whipped shea butter", photo: false },
+  { src: "/images/hero-water.webp", alt: "A child drinking from the repaired borehole", photo: true },
+  { src: "/images/hero-60.webp", alt: "A large jar of Naa-Wuni Vela shea butter", photo: false },
+  { src: "/images/woman-pan.webp", alt: "A woman from the collective carrying a basin on her head", photo: true },
+];
+const SLIDE_MS = 6000;
+
+const COMPARTMENTS = [
+  { href: "/products/", icon: Store, title: "Our products", text: "Pure and whipped shea, from GHc 25" },
+  { href: "/about/#story", icon: Heart, title: "Our story", text: "How a vision became shea, since 2023" },
+  { href: "/about/#team", icon: Users, title: "Our team", text: "The people behind every jar" },
+  { href: "/contact/", icon: Mail, title: "Contact us", text: "Call, WhatsApp or send a message" },
 ];
 
+function Words({ text, delay, className }: { text: string; delay: number; className?: string }) {
+  return (
+    <span className={"block " + (className ?? "")}>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "105%", rotate: 4 }}
+            animate={{ y: "0%", rotate: 0 }}
+            transition={{ duration: 0.95, delay: delay + i * 0.08, ease: EASE }}
+          >
+            {w}
+            {i < text.split(" ").length - 1 ? " " : ""}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Hero() {
-  const { toast, fly } = useUI();
+  const router = useRouter();
   const [slide, setSlide] = useState(0);
   const [video, setVideo] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-  const miniRef = useRef<HTMLImageElement>(null);
 
-  // pointer parallax
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 60, damping: 16 });
-  const sy = useSpring(my, { stiffness: 60, damping: 16 });
-  const far = { x: useTransform(sx, (v) => v * -18), y: useTransform(sy, (v) => v * -18) };
-  const near = { x: useTransform(sx, (v) => v * 34), y: useTransform(sy, (v) => v * 34) };
-  const mid = { x: useTransform(sx, (v) => v * 16), y: useTransform(sy, (v) => v * 16) };
-
-  // scroll: the stage drifts and the copy lifts away
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  // Old links like naa-wunivela/#products go to the new pages.
+  useEffect(() => {
+    const to = OLD_HASHES[location.hash];
+    if (to) router.replace(to);
+  }, [router]);
 
   useEffect(() => {
-    const t = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 5200);
-    return () => clearInterval(t);
-  }, []);
+    const t = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [slide]);
 
-  const whipped = findProduct("whipped-small")!;
+  const s = SLIDES[slide];
 
   return (
-    <section
-      ref={ref}
-      id="home"
-      onPointerMove={(e) => {
-        if (e.pointerType !== "mouse") return;
-        mx.set(e.clientX / window.innerWidth - 0.5);
-        my.set(e.clientY / window.innerHeight - 0.5);
-      }}
-      className="relative isolate overflow-hidden pb-10 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-8 lg:pt-24"
-    >
-      {/* warm light */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+    <section id="home" className="relative isolate flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-[#ecebe8]">
+      {/* background slideshow */}
+      <AnimatePresence initial={false}>
+        <motion.div key={s.src} className="absolute inset-0 -z-20" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: "easeInOut" }}>
+          <motion.img
+            src={asset(s.src)}
+            alt={s.alt}
+            initial={{ scale: 1.14 }}
+            animate={{ scale: 1.02 }}
+            transition={{ duration: SLIDE_MS / 1000 + 1.4, ease: "linear" }}
+            className="size-full object-cover"
+          />
+        </motion.div>
+      </AnimatePresence>
+      {/* light wash so the words always read */}
+      <motion.div
+        aria-hidden
+        className="absolute inset-0 -z-10"
+        animate={{ opacity: s.photo ? 1 : 0.55 }}
+        transition={{ duration: 1.4 }}
+        style={{ background: "radial-gradient(ellipse 70% 62% at 50% 46%, rgba(251,247,239,0.92) 0%, rgba(251,247,239,0.78) 45%, rgba(251,247,239,0.35) 100%)" }}
+      />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-bg/90 to-transparent" />
+
+      <div className="container-x flex flex-1 flex-col items-center justify-center pt-20 text-center lg:pt-24">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/75 px-4 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-gold-deep shadow-sm backdrop-blur"
+        >
+          <span className="size-1.5 rounded-full bg-leaf" /> Handmade in Boaterigu, North East Ghana
+        </motion.p>
+
+        <h1 className="font-display text-[clamp(3rem,9vw,7.2rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink">
+          <Words text="God Is Good" delay={0.15} />
+          <Words text="& So Is Our Shea" delay={0.4} className="gold-text pb-1" />
+        </h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+          className="mt-6 max-w-[40rem] text-[1.05rem] leading-relaxed text-ink-2 sm:text-xl"
+        >
+          Empowering rural women through sustainable shea butter production and agroforestry practices in the North East Region of Ghana.
+        </motion.p>
+
         <motion.div
-          style={far}
-          className="absolute -right-[10%] -top-[20%] size-[70vw] max-w-[1000px] rounded-full bg-[radial-gradient(closest-side,rgba(232,189,85,0.38),transparent)] blur-2xl"
-        />
-        <div className="absolute -left-[15%] top-[30%] size-[50vw] max-w-[700px] rounded-full bg-[radial-gradient(closest-side,rgba(63,125,58,0.12),transparent)] blur-2xl" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
+          className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+        >
+          <Link href="/products/" className="btn-gold w-full !px-9 !py-[1.05rem] text-base sm:w-auto">
+            Shop now <ArrowRight className="size-4" />
+          </Link>
+          <button onClick={() => setVideo(true)} className="btn-ghost group w-full !bg-white/80 !py-[1.05rem] text-base sm:w-auto">
+            <span className="relative grid size-7 place-items-center rounded-full bg-cocoa text-cream">
+              <span className="absolute inset-0 rounded-full border border-cocoa/40 transition-transform duration-700 group-hover:scale-150 group-hover:opacity-0" />
+              <Play className="ml-0.5 size-3 fill-current" />
+            </span>
+            Watch our story
+          </button>
+        </motion.div>
       </div>
 
-      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-        {/* copy */}
-        <motion.div style={{ y: copyY, opacity: copyOpacity }} className="relative z-10 lg:col-span-6">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-1.5 pr-4 text-[0.8rem] font-semibold text-ink-2 shadow-sm backdrop-blur"
-          >
-            <span className="relative grid size-6 place-items-center rounded-full bg-leaf text-white">
-              <span className="absolute inset-0 animate-ping rounded-full bg-leaf/50" />
-              <Sparkles className="relative size-3.5" />
-            </span>
-            Handmade by women in Boaterigu, North East Ghana
-          </motion.p>
+      {/* compartments: on a big screen people see where to go; on a phone the menu does this */}
+      <div className="container-x relative pb-6 lg:pb-8">
+        <motion.ul
+          initial="hide"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 1.3 } } }}
+          className="hidden grid-cols-4 gap-4 lg:grid"
+        >
+          {COMPARTMENTS.map((c) => (
+            <motion.li key={c.href} variants={{ hide: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>
+              <Link
+                href={c.href}
+                className="group flex h-full items-center gap-4 rounded-[22px] border border-white/70 bg-white/70 p-4 shadow-[0_18px_40px_-24px_rgba(36,22,13,0.5)] backdrop-blur-xl transition duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-gold hover:bg-white"
+              >
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#f3d98c] to-gold-deep text-white shadow-md transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <c.icon className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block font-display text-lg font-extrabold leading-tight text-ink">{c.title}</span>
+                  <span className="block text-sm leading-snug text-muted">{c.text}</span>
+                </span>
+                <ArrowRight className="size-5 shrink-0 -translate-x-1 text-gold-deep transition-transform duration-500 group-hover:translate-x-1" />
+              </Link>
+            </motion.li>
+          ))}
+        </motion.ul>
 
-          <h1 className="display text-[clamp(2.8rem,6vw,5.6rem)]">
-            <SplitWords text="God is good," onLoad delay={0.1} className="block" />
-            <SplitWords text="& so is" onLoad delay={0.3} className="block" />
-            <SplitWords text="our shea." onLoad delay={0.45} italicFrom={0} className="block" />
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75, ease: EASE }}
-            className="mt-6 max-w-[32rem] text-lg leading-relaxed text-ink-2"
-          >
-            Empowering rural women through sustainable shea butter production and agroforestry practices in the North
-            East Region of Ghana.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1"
-          >
-            <Magnetic>
-              <a href="#shop" className="btn-gold !px-8 !py-[1.1rem] text-base">
-                Shop the collection <ArrowDown className="size-4" />
-              </a>
-            </Magnetic>
-            <button onClick={() => setVideo(true)} className="group inline-flex items-center gap-3 rounded-full py-2 pl-2 pr-5 font-bold text-ink transition hover:bg-surface">
-              <span className="relative grid size-12 place-items-center rounded-full bg-ink text-bg">
-                <span className="absolute inset-0 rounded-full border border-ink/30 transition-transform duration-700 group-hover:scale-150 group-hover:opacity-0" />
-                <Play className="ml-0.5 size-4 fill-current" />
-              </span>
-              Watch our story
+        <div className="mt-5 flex justify-center gap-2" role="group" aria-label="Pictures">
+          {SLIDES.map((sl, i) => (
+            <button key={sl.src} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} aria-pressed={i === slide} className="relative h-1.5 w-7 overflow-hidden rounded-full bg-ink/15">
+              {i === slide && (
+                <motion.span key={slide} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: "linear" }} className="absolute inset-0 origin-left rounded-full bg-gold-deep" />
+              )}
             </button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="mt-9 flex items-center gap-4"
-          >
-            <div className="flex -space-x-3">
-              {TEAM.slice(0, 4).map((p) => (
-                <Img key={p.name} src={p.image} alt="" className="size-11 rounded-full border-[3px] border-bg object-cover" loading="eager" />
-              ))}
-              <span className="grid size-11 place-items-center rounded-full border-[3px] border-bg bg-gold text-xs font-extrabold text-cocoa">50+</span>
-            </div>
-            <p className="text-sm leading-snug text-ink-2">
-              <strong className="block text-base text-ink">50 women empowered</strong>
-              100% natural and unrefined, since 2023
-            </p>
-          </motion.div>
-        </motion.div>
-
-        {/* stage */}
-        <motion.div style={{ y: stageY, scale: stageScale }} className="relative lg:col-span-6">
-          <motion.div
-            initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 40px 40px)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 40px 40px)" }}
-            transition={{ duration: 1.3, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
-            className="relative mx-auto aspect-[4/5] w-[82%] max-w-[460px] overflow-hidden lg:h-[min(620px,calc(100svh-150px))] lg:w-auto lg:max-w-none rounded-t-full rounded-b-[40px] bg-bg-2 shadow-[0_40px_100px_-30px_rgba(36,22,13,0.45)]"
-          >
-            <AnimatePresence initial={false}>
-              <motion.img
-                key={SLIDES[slide].src}
-                src={asset(SLIDES[slide].src)}
-                alt={SLIDES[slide].alt}
-                initial={{ opacity: 0, scale: 1.18 }}
-                animate={{ opacity: 1, scale: 1.04 }}
-                exit={{ opacity: 0 }}
-                transition={{ opacity: { duration: 1.1 }, scale: { duration: 6.5, ease: "linear" } }}
-                className="absolute inset-0 size-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
-            <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
-              {SLIDES.map((s, i) => (
-                <button
-                  key={s.src}
-                  onClick={() => setSlide(i)}
-                  aria-label={`Show picture ${i + 1}`}
-                  className="relative h-1.5 w-8 overflow-hidden rounded-full bg-white/40"
-                >
-                  {i === slide && (
-                    <motion.span
-                      key={slide}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 5.2, ease: "linear" }}
-                      className="absolute inset-0 origin-left rounded-full bg-white"
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* spinning seal */}
-          <motion.div
-            style={mid}
-            initial={{ scale: 0, rotate: -90 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.9 }}
-            className="absolute -left-1 top-[6%] size-32 sm:left-[2%] sm:size-36"
-          >
-            <svg viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow text-ink">
-              <defs>
-                <path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-              </defs>
-              <circle cx="100" cy="100" r="99" className="fill-surface" />
-              <text className="fill-current text-[14px] font-bold uppercase">
-                <textPath href="#ring" textLength="486" lengthAdjust="spacing">100% unrefined · Grade A · women made ·</textPath>
-              </text>
-            </svg>
-            <Img src="/images/logo-mark.webp" alt="" className="absolute left-1/2 top-1/2 h-14 -translate-x-1/2 -translate-y-1/2" loading="eager" />
-          </motion.div>
-
-          {/* product card */}
-          <motion.div
-            style={near}
-            initial={{ opacity: 0, y: 40, rotate: 6 }}
-            animate={{ opacity: 1, y: 0, rotate: -3 }}
-            transition={{ type: "spring", stiffness: 90, damping: 14, delay: 1.05 }}
-            className="absolute -right-1 bottom-[12%] w-[min(290px,70%)] sm:-right-2"
-          >
-            <div className="animate-float rounded-[26px] border border-white/60 bg-surface/85 p-3 shadow-[0_30px_70px_-25px_rgba(36,22,13,0.55)] backdrop-blur-xl">
-              <div className="flex items-center gap-3">
-                <div className="size-[72px] shrink-0 overflow-hidden rounded-2xl bg-white">
-                  <Img ref={miniRef} src={whipped.image} alt="" className="studio size-full object-cover" loading="eager" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-leaf">New</p>
-                  <p className="font-display text-[1.05rem] font-extrabold leading-tight">Whipped Shea</p>
-                  <p className="whitespace-nowrap text-sm font-bold text-gold-deep">from GHc 25.00</p>
-                </div>
-                <button
-                  aria-label="Add a small whipped shea butter to your bag"
-                  onClick={() => {
-                    cart.add(whipped.id);
-                    fly(miniRef.current, asset(whipped.image));
-                    toast("Whipped Shea Butter (Small) added to your bag");
-                  }}
-                  className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-bg transition hover:scale-110 hover:bg-gold hover:text-cocoa"
-                >
-                  <Plus className="size-4" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* little tag */}
-          <motion.div
-            style={far}
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 1.25, ease: EASE }}
-            className="absolute right-[2%] top-[14%] hidden rounded-full bg-cocoa px-5 py-3 text-sm font-semibold text-cream shadow-xl sm:block"
-          >
-            <span className="mr-2 inline-block size-2 rounded-full bg-honey" /> Pure shea, nothing added
-          </motion.div>
-        </motion.div>
+          ))}
+        </div>
       </div>
 
       <VideoModal open={video} onClose={() => setVideo(false)} />

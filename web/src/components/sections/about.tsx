@@ -1,25 +1,23 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, BookOpen, Briefcase, Check, GraduationCap, HeartHandshake, Play, Sprout, Users, Workflow, HandHeart, Globe2 } from "lucide-react";
-import { useRef, useState } from "react";
-import { IMPACT_AREAS, IMPACT_STATS, PROCESS_STEPS, STORY, SUPPORTERS, TEAM, type SocialKey } from "@/lib/data";
+import { BookOpen, Briefcase, Check, GraduationCap, HeartHandshake, Play, Sprout, Users, HandHeart, Globe2 } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { IMPACT_AREAS, IMPACT_STATS, STORY, SUPPORTERS, TEAM, type SocialKey } from "@/lib/data";
 import { VideoModal } from "../video-modal";
 import { Img } from "../ui/img";
-import { Counter, EASE, Reveal, SectionHead } from "../ui/motion";
+import { Counter, EASE } from "../ui/motion";
+import { Testimonials } from "./voices";
 import { SOCIAL_LABEL, SocialIcon } from "../ui/social";
 
 const TABS = [
-  { id: "story", label: "Our story", icon: BookOpen },
-  { id: "craft", label: "Our craft", icon: Workflow },
-  { id: "impact", label: "Our impact", icon: Globe2 },
-  { id: "team", label: "Our team", icon: Users },
-  { id: "supporters", label: "Supporters", icon: HandHeart },
+  { id: "story", label: "Our Story", icon: BookOpen },
+  { id: "team", label: "Our Team", icon: Users },
+  { id: "impact", label: "Our Impact", icon: Globe2 },
+  { id: "supporters", label: "Our Supporters", icon: HandHeart },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
-
-const prefill = (subject: string, message: string) =>
-  window.dispatchEvent(new CustomEvent("nwv:prefill", { detail: { subject, message } }));
 
 function StoryPanel() {
   const [video, setVideo] = useState(false);
@@ -79,60 +77,8 @@ function StoryPanel() {
         </motion.div>
       </div>
       <VideoModal open={video} onClose={() => setVideo(false)} />
-    </div>
-  );
-}
-
-function CraftPanel() {
-  const track = useRef<HTMLDivElement>(null);
-  const [p, setP] = useState(0);
-  const nudge = (d: number) => track.current?.scrollBy({ left: d * (track.current.clientWidth * 0.8), behavior: "smooth" });
-  return (
-    <div>
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h3 className="font-display text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold leading-tight">
-            From nut <span className="gold-text italic">to butter</span>
-          </h3>
-          <p className="mt-2 max-w-xl text-ink-2">Every jar starts with shea nuts gathered in our community and ends in the hands of the women who make it.</p>
-        </div>
-        <div className="flex gap-2">
-          <button onClick={() => nudge(-1)} aria-label="Previous steps" className="grid size-11 place-items-center rounded-full border border-line bg-surface transition hover:border-gold">
-            <ArrowLeft className="size-5" />
-          </button>
-          <button onClick={() => nudge(1)} aria-label="Next steps" className="grid size-11 place-items-center rounded-full border border-line bg-surface transition hover:border-gold">
-            <ArrowRight className="size-5" />
-          </button>
-        </div>
-      </div>
-      <div
-        ref={track}
-        data-lenis-prevent-horizontal
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          setP(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
-        }}
-        className="no-scrollbar -mx-1 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2"
-      >
-        {PROCESS_STEPS.map((s, i) => (
-          <motion.article
-            key={s.title}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.06, duration: 0.6, ease: EASE }}
-            className="group w-[72%] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-bg-2">
-              <Img src={s.image} alt={s.title} className="size-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-110" />
-              <span className="absolute left-3 top-2 font-display text-4xl font-extrabold italic text-white drop-shadow-lg">0{i + 1}</span>
-            </div>
-            <h4 className="mt-3 text-lg font-bold">{s.title}</h4>
-            <p className="text-sm leading-snug text-ink-2">{s.text}</p>
-          </motion.article>
-        ))}
-      </div>
-      <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-line">
-        <motion.div className="h-full origin-left bg-gradient-to-r from-gold-deep to-honey" animate={{ scaleX: Math.max(0.12, p) }} transition={{ type: "spring", stiffness: 200, damping: 30 }} />
+      <div className="border-t border-line pt-8 lg:col-span-2">
+        <Testimonials />
       </div>
     </div>
   );
@@ -218,16 +164,15 @@ function SupportersPanel() {
         <p className="text-sm font-bold text-gold-deep">{s.role}</p>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-2">{s.bio}</p>
       </div>
-      <a href="#contact" onClick={() => prefill("Becoming a supporter", "Hello! I would love to support the Naa-Wuni Vela project. Please tell me how I can help.")} className="btn-gold">
+      <Link href="/contact/?topic=supporter" className="btn-gold">
         <HeartHandshake className="size-4" /> Become a supporter
-      </a>
+      </Link>
     </motion.div>
   );
 }
 
 const PANELS: Record<Tab, () => React.ReactNode> = {
   story: StoryPanel,
-  craft: CraftPanel,
   impact: ImpactPanel,
   team: TeamPanel,
   supporters: SupportersPanel,
@@ -235,41 +180,46 @@ const PANELS: Record<Tab, () => React.ReactNode> = {
 
 export function About() {
   const [tab, setTab] = useState<Tab>("story");
+  // Tabs can be opened by link, like /about/#team.
+  useEffect(() => {
+    const read = () => {
+      const h = location.hash.slice(1) as Tab;
+      if (TABS.some((t) => t.id === h)) setTab(h);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  const choose = (t: Tab) => {
+    setTab(t);
+    history.replaceState(null, "", `#${t}`);
+  };
   const Panel = PANELS[tab];
   return (
-    <section id="about" className="relative bg-bg-2 py-16 sm:py-20">
+    <section id="about" className="pb-16 sm:pb-20">
       <div className="container-x">
-        <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <SectionHead eyebrow="Our essence" title="About Naa-Wuni Vela" italicFrom={1} />
-          <Reveal delay={0.1} className="max-w-sm">
-            <p className="leading-relaxed text-ink-2">Discover our journey, the way we make our shea, the people behind it and the difference it makes.</p>
-          </Reveal>
+        <div role="tablist" aria-label="About Naa-Wuni Vela" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-auto sm:w-fit sm:gap-1 sm:rounded-full sm:border sm:border-line sm:bg-surface sm:p-1.5 sm:shadow-sm">
+          {TABS.map((t) => {
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-selected={active}
+                aria-controls="about-panel"
+                onClick={() => choose(t.id)}
+                className={"relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors sm:px-6 sm:py-3 " + (active ? "text-cocoa" : "border border-line bg-surface text-ink-2 hover:text-ink sm:border-0 sm:bg-transparent")}
+              >
+                {active && <motion.span layoutId="about-tab" className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f3d98c] to-gold shadow-[0_6px_16px_-8px_rgba(159,122,34,0.9)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                <t.icon className="relative size-4" />
+                <span className="relative">{t.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <Reveal>
-          <div role="tablist" aria-label="About Naa-Wuni Vela" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:w-fit sm:rounded-full sm:border sm:border-line sm:bg-surface sm:p-1.5">
-            {TABS.map((t) => {
-              const active = tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  role="tab"
-                  id={`tab-${t.id}`}
-                  aria-selected={active}
-                  aria-controls="about-panel"
-                  onClick={() => setTab(t.id)}
-                  className={"relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors sm:px-5 " + (active ? "text-bg" : "border border-line bg-surface text-ink-2 hover:text-ink sm:border-0 sm:bg-transparent")}
-                >
-                  {active && <motion.span layoutId="about-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                  <t.icon className="relative size-4" />
-                  <span className="relative">{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        <div id="about-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="card mt-5 p-5 sm:p-8">
+        <div id="about-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="card mt-6 p-5 sm:p-8 lg:p-10">
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease: EASE }}>
               <Panel />

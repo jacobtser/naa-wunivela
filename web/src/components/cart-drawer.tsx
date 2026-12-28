@@ -64,9 +64,9 @@ export function CartDrawer() {
                   </motion.div>
                   <p className="font-display text-2xl font-bold">Your bag is empty</p>
                   <p className="max-w-[16rem] text-sm text-muted">Pick a jar of pure or whipped shea and it will wait for you here.</p>
-                  <a href="#shop" onClick={closeCart} className="btn-dark mt-2 !py-3">
-                    Browse the shop
-                  </a>
+                  <Link href="/products/" onClick={closeCart} className="btn-dark mt-2 !py-3">
+                    Browse our products
+                  </Link>
                 </div>
               ) : (
                 <ul className="flex flex-col">
