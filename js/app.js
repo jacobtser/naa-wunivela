@@ -411,7 +411,7 @@
     const start = performance.now();
     const ease = (t) => 1 - Math.pow(1 - t, 4);
     (function step(now) {
-      const t = Math.min(1, (now - start) / dur);
+      const t = Math.max(0, Math.min(1, (now - start) / dur));
       el.textContent = Math.round(end * ease(t)).toLocaleString();
       if (t < 1) requestAnimationFrame(step);
       else el.textContent = end.toLocaleString() + (el.dataset.suffix || "");

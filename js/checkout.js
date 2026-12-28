@@ -70,7 +70,7 @@
     const start = performance.now();
     const dur = 600;
     (function step(now) {
-      const t = Math.min(1, (now - start) / dur);
+      const t = Math.max(0, Math.min(1, (now - start) / dur));
       const e = 1 - Math.pow(1 - t, 3);
       els.total.textContent = D.money(from + (to - from) * e);
       if (t < 1) requestAnimationFrame(step);
