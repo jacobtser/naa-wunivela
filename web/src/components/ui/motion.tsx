@@ -12,13 +12,13 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
-const VIEW = { once: true, amount: 0.15, margin: "0px 0px -8% 0px" } as const;
+const VIEW = { once: true, amount: 0.05 } as const;
 
 /** Fades and lifts its children into place when they scroll into view. */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 22,
   x = 0,
   scale = 1,
   className,
@@ -41,7 +41,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, y, x, scale }}
       whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={VIEW}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
       {...rest}
     >
       {children}
@@ -70,7 +70,7 @@ export function SplitWords({
   const reduce = useReducedMotion();
   // Watch the whole line, not each word: a word hidden inside its mask never counts as "in view".
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   const show = onLoad || inView;
   const words = text.split(" ");
   return (
@@ -84,7 +84,7 @@ export function SplitWords({
             }
             initial={reduce ? false : { y: "110%", rotate: 4 }}
             animate={show ? { y: "0%", rotate: 0 } : undefined}
-            transition={{ duration: 0.8, delay: delay + i * stagger, ease: EASE }}
+            transition={{ duration: 0.7, delay: delay + i * stagger, ease: EASE }}
           >
             {w}
           </motion.span>

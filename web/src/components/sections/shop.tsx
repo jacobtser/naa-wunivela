@@ -59,7 +59,7 @@ function ProductCard({ family }: { family: Product[] }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 1.05 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.07]"
+              className={"absolute inset-0 size-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.07] " + (p.family === "whipped" ? "object-contain p-5" : "object-cover")}
             />
           </AnimatePresence>
           <span className="absolute left-5 top-5 z-10 rounded-full bg-cocoa px-3.5 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-honey">{p.badge}</span>

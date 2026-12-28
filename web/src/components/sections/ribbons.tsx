@@ -23,10 +23,10 @@ function Row({ words, dark, reverse }: { words: string[]; dark?: boolean; revers
 export function Ribbons() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x1 = useTransform(scrollYProgress, [0, 1], ["4%", "-10%"]);
+  const x1 = useTransform(scrollYProgress, [0, 1], ["2%", "-6%"]);
     return (
     <div ref={ref} aria-hidden className="relative z-10 overflow-hidden py-6">
-      <motion.div style={{ x: x1 }} className="-rotate-[1.5deg] scale-x-110 bg-cocoa py-3 shadow-xl">
+      <motion.div style={{ x: x1 }} className="-ml-[10vw] w-[120vw] -rotate-[1.5deg] bg-cocoa py-3 shadow-xl">
         <Row words={A} dark />
       </motion.div>
     </div>
