@@ -2406,6 +2406,9 @@ a.c-item:hover {
   background: var(--cream);
   color: var(--ink);
 }
+.to-top {
+  border: 1px solid rgba(233, 196, 106, 0.45);
+}
 .to-top.is-shown {
   transform: none;
   opacity: 1;
@@ -2732,8 +2735,8 @@ a.c-item:hover {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.04em 0.04em 0.2em;
+  margin: -0.04em -0.04em -0.2em;
 }
 .split-line > span {
   display: inline-block;
