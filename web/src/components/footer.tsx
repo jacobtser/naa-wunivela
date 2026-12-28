@@ -13,8 +13,8 @@ export function Footer() {
         <div className="grid gap-12 border-b border-cream/10 pb-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid size-14 place-items-center rounded-full bg-cream">
-                <Img src="/images/logo-mark.webp" alt="" className="h-11 w-auto" />
+              <span className="grid size-14 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-gold">
+                <Img src="/images/logo-emblem.webp" alt="" className="size-full object-cover" />
               </span>
               <span className="font-display text-2xl font-extrabold">
                 Naa-Wuni <span className="gold-text italic">Vela</span>
