@@ -54,7 +54,7 @@ export function SplitWords({
   text,
   className,
   delay = 0,
-  stagger = 0.06,
+  stagger = 0.05,
   onLoad = false,
   italicFrom,
 }: {
@@ -68,19 +68,23 @@ export function SplitWords({
   italicFrom?: number;
 }) {
   const reduce = useReducedMotion();
+  // Watch the whole line, not each word: a word hidden inside its mask never counts as "in view".
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+  const show = onLoad || inView;
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text} role="text">
+    <span ref={ref} className={className} aria-label={text} role="text">
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
           <motion.span
             className={
               "inline-block will-change-transform " +
               (italicFrom !== undefined && i >= italicFrom ? "gold-text italic font-bold pr-[0.06em]" : "")
             }
             initial={reduce ? false : { y: "110%", rotate: 4 }}
-            {...(onLoad ? { animate: { y: "0%", rotate: 0 } } : { whileInView: { y: "0%", rotate: 0 }, viewport: VIEW })}
-            transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE }}
+            animate={show ? { y: "0%", rotate: 0 } : undefined}
+            transition={{ duration: 0.8, delay: delay + i * stagger, ease: EASE }}
           >
             {w}
           </motion.span>

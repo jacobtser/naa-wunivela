@@ -31,7 +31,7 @@ function StoryPanel() {
           From Ghana <span className="gold-text italic">with love</span>
         </h3>
         <p className="mt-4 text-lg font-semibold leading-relaxed text-ink">{STORY.intro}</p>
-        <p className="mt-3 leading-relaxed text-ink-2">{STORY.paragraphs[0]}</p>
+        <p className={"mt-3 leading-relaxed text-ink-2 " + (more ? "" : "line-clamp-3")}>{STORY.paragraphs[0]}</p>
         <AnimatePresence initial={false}>
           {more && (
             <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pt-3 leading-relaxed text-ink-2">
@@ -60,7 +60,7 @@ function StoryPanel() {
         </ol>
       </div>
 
-      <div className="relative grid grid-cols-5 grid-rows-2 gap-3 lg:min-h-[440px]">
+      <div className="relative grid grid-cols-5 grid-rows-2 gap-3 lg:h-[460px]">
         <motion.div initial={{ clipPath: "inset(0 0 100% 0 round 24px)" }} animate={{ clipPath: "inset(0 0 0% 0 round 24px)" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }} className="relative col-span-5 row-span-1 min-h-[200px] overflow-hidden rounded-[24px] sm:col-span-3 sm:row-span-2">
           <Img src="/images/women-collective.webp" alt="Our women collectives" className="absolute inset-0 size-full object-cover" />
           <button onClick={() => setVideo(true)} className="group absolute inset-0 grid place-items-center bg-black/25 transition hover:bg-black/35" aria-label="Play our story video">

@@ -196,8 +196,8 @@ export function Hero() {
                 <path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
               </defs>
               <circle cx="100" cy="100" r="99" className="fill-surface" />
-              <text className="fill-current text-[15.5px] font-bold uppercase tracking-[0.32em]">
-                <textPath href="#ring">100% unrefined · Grade A · women made · </textPath>
+              <text className="fill-current text-[14px] font-bold uppercase">
+                <textPath href="#ring" textLength="486" lengthAdjust="spacing">100% unrefined · Grade A · women made ·</textPath>
               </text>
             </svg>
             <Img src="/images/logo-mark.webp" alt="" className="absolute left-1/2 top-1/2 h-14 -translate-x-1/2 -translate-y-1/2" loading="eager" />
@@ -209,7 +209,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 40, rotate: 6 }}
             animate={{ opacity: 1, y: 0, rotate: -3 }}
             transition={{ type: "spring", stiffness: 90, damping: 14, delay: 1.05 }}
-            className="absolute -right-1 bottom-[12%] w-[min(250px,62%)] sm:right-0"
+            className="absolute -right-1 bottom-[12%] w-[min(290px,70%)] sm:-right-2"
           >
             <div className="animate-float rounded-[26px] border border-white/60 bg-surface/85 p-3 shadow-[0_30px_70px_-25px_rgba(36,22,13,0.55)] backdrop-blur-xl">
               <div className="flex items-center gap-3">
@@ -218,8 +218,8 @@ export function Hero() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-leaf">New</p>
-                  <p className="truncate font-display text-[1.05rem] font-extrabold leading-tight">Whipped Shea</p>
-                  <p className="text-sm font-bold text-gold-deep">from GHc 25.00</p>
+                  <p className="font-display text-[1.05rem] font-extrabold leading-tight">Whipped Shea</p>
+                  <p className="whitespace-nowrap text-sm font-bold text-gold-deep">from GHc 25.00</p>
                 </div>
                 <button
                   aria-label="Add a small whipped shea butter to your bag"
@@ -242,7 +242,7 @@ export function Hero() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, delay: 1.25, ease: EASE }}
-            className="absolute bottom-[3%] left-[4%] hidden rounded-full bg-cocoa px-5 py-3 text-sm font-semibold text-cream shadow-xl sm:block"
+            className="absolute right-[2%] top-[14%] hidden rounded-full bg-cocoa px-5 py-3 text-sm font-semibold text-cream shadow-xl sm:block"
           >
             <span className="mr-2 inline-block size-2 rounded-full bg-honey" /> Pure shea, nothing added
           </motion.div>

@@ -47,7 +47,7 @@ function ProductCard({ family }: { family: Product[] }) {
   return (
     <Tilt className="group relative h-full rounded-[34px]">
       <article className="card relative flex h-full flex-col overflow-hidden !rounded-[34px] transition-shadow duration-500 group-hover:shadow-[var(--shadow-lg)]">
-        <div className="relative aspect-[4/3] overflow-hidden bg-white">
+        <div className="relative aspect-[16/10] overflow-hidden bg-white">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.img
               ref={imgRef}
