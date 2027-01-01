@@ -122,17 +122,17 @@ export function Hero() {
       />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-bg/90 to-transparent" />
 
-      <div className="container-x flex flex-1 flex-col items-center justify-center pt-20 text-center lg:pt-24">
+      <div className="container-x flex flex-1 flex-col items-center justify-center pt-[76px] text-center sm:pt-20 lg:pt-24">
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/75 px-4 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-gold-deep shadow-sm backdrop-blur"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/75 px-3.5 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-gold-deep shadow-sm backdrop-blur sm:mb-6 sm:px-4 sm:text-[0.78rem] sm:tracking-[0.18em]"
         >
-          <span className="size-1.5 rounded-full bg-leaf" /> Handmade in Boaterigu, North East Ghana
+          <span className="size-1.5 shrink-0 rounded-full bg-leaf" /> Handmade in <span className="hidden min-[400px]:inline">Boaterigu,</span> North East Ghana
         </motion.p>
 
-        <h1 className="font-display text-[clamp(3.2rem,11vw,7.2rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink">
+        <h1 className="font-display text-[clamp(2.55rem,12.5vw,7.2rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink">
           <Words text="God Is Good" delay={0.15} />
           <Words text="& So Is Our Shea" delay={0.4} className="gold-text pb-1" />
         </h1>
@@ -141,7 +141,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
-          className="mt-6 max-w-[40rem] text-[1.05rem] leading-relaxed text-ink-2 sm:text-xl"
+          className="mt-4 max-w-[40rem] text-[0.98rem] leading-relaxed text-ink-2 sm:mt-6 sm:text-xl"
         >
           Empowering rural women through sustainable shea butter production and agroforestry practices in the North East Region of Ghana.
         </motion.p>
@@ -150,23 +150,26 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
-          className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          className="mt-7 flex w-full flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:w-auto sm:gap-3"
         >
-          <Link href="/products/" className="btn-gold w-full !px-9 !py-[1.05rem] text-base sm:w-auto">
+          <Link href="/products/" className="btn-gold min-w-[8.5rem] flex-1 !px-6 !py-3.5 text-base sm:flex-none sm:!px-9 sm:!py-[1.05rem]">
             Shop now <ArrowRight className="size-4" />
           </Link>
-          <button onClick={() => setVideo(true)} className="btn-ghost group w-full !bg-white/80 !py-[1.05rem] text-base sm:w-auto">
+          <button onClick={() => setVideo(true)} className="btn-ghost group min-w-[8.5rem] flex-1 !bg-white/80 !px-5 !py-3.5 text-base sm:flex-none sm:!px-7 sm:!py-[1.05rem]">
             <span className="relative grid size-7 place-items-center rounded-full bg-cocoa text-cream">
               <span className="absolute inset-0 rounded-full border border-cocoa/40 transition-transform duration-700 group-hover:scale-150 group-hover:opacity-0" />
               <Play className="ml-0.5 size-3 fill-current" />
             </span>
-            Watch our story
+            <span>
+              <span className="hidden sm:inline">Watch our </span>
+              <span className="sm:hidden">Our </span>story
+            </span>
           </button>
         </motion.div>
       </div>
 
       {/* top products: on a big screen people see them straight away; on a phone "Shop now" and the menu lead there */}
-      <div className="container-x relative pb-6 lg:pb-8">
+      <div className="container-x relative pb-5 lg:pb-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -189,9 +192,9 @@ export function Hero() {
           </ul>
         </motion.div>
 
-        <div className="mt-5 flex justify-center gap-2" role="group" aria-label="Pictures">
+        <div className="mt-5 flex justify-center gap-1.5 sm:gap-2" role="group" aria-label="Pictures">
           {SLIDES.map((sl, i) => (
-            <button key={sl.src} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} aria-pressed={i === slide} className="relative h-1.5 w-7 overflow-hidden rounded-full bg-ink/15">
+            <button key={sl.src} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} aria-pressed={i === slide} className="relative h-1.5 w-5 overflow-hidden rounded-full bg-ink/15 sm:w-7">
               {i === slide && (
                 <motion.span key={slide} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: "linear" }} className="absolute inset-0 origin-left rounded-full bg-gold-deep" />
               )}

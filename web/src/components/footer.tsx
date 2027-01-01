@@ -17,7 +17,7 @@ export function Footer() {
                 <Img src="/images/logo-emblem.webp" alt="" className="size-full object-cover" />
               </span>
               <span className="font-display text-2xl font-extrabold">
-                Naa-Wuni <span className="gold-text italic">Vela</span>
+                Naa-Wuni <span className="gold-text-light italic">Vela</span>
               </span>
             </div>
             <p className="mt-5 max-w-xs leading-relaxed text-cream/70">Premium natural shea butter, made by women in Boaterigu, North East Ghana.</p>
@@ -75,7 +75,7 @@ export function Footer() {
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="select-none whitespace-nowrap pt-6 text-center font-display text-[clamp(2.6rem,11vw,9rem)] font-extrabold italic leading-[0.85] tracking-tight"
         >
-          <span className="gold-text">Naa-Wuni Vela</span>
+          <span className="gold-text-light">Naa-Wuni Vela</span>
         </motion.p>
 
         <div className="flex flex-col items-center justify-between gap-4 py-6 text-sm text-cream/55 sm:flex-row">

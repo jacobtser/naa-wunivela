@@ -40,12 +40,12 @@ export function Header() {
           (solid || open ? "bg-bg/85 shadow-[0_8px_30px_-16px_rgba(36,22,13,0.35)] backdrop-blur-xl" : "bg-bg/55 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none")
         }
       >
-        <div className="container-x flex h-[76px] items-center justify-between gap-4 lg:h-[88px]">
-          <Link href="/" className="group flex items-center gap-3" aria-label="Naa-Wuni Vela, home">
-            <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-gold shadow-[0_6px_18px_-8px_rgba(36,22,13,.45)] transition-transform duration-500 group-hover:rotate-[-8deg] lg:size-[60px]">
+        <div className="container-x flex h-[68px] items-center justify-between gap-2 sm:h-[76px] sm:gap-4 lg:h-[88px]">
+          <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="Naa-Wuni Vela, home">
+            <span className="relative grid size-10 shrink-0 place-items-center sm:size-12 overflow-hidden rounded-full bg-white ring-2 ring-gold shadow-[0_6px_18px_-8px_rgba(36,22,13,.45)] transition-transform duration-500 group-hover:rotate-[-8deg] lg:size-[60px]">
               <Img src="/images/logo-emblem.webp" alt="" className="size-full object-cover" loading="eager" />
             </span>
-            <span className="whitespace-nowrap font-display text-[1.35rem] font-extrabold leading-none tracking-tight text-gold-deep lg:text-[1.7rem]">Naa-Wuni Vela</span>
+            <span className="truncate whitespace-nowrap font-display text-[1.15rem] font-extrabold leading-none tracking-tight text-gold-deep min-[360px]:text-[1.3rem] sm:text-[1.35rem] lg:text-[1.7rem]">Naa-Wuni Vela</span>
           </Link>
 
           <nav className="hidden items-center gap-1 rounded-full border border-line/70 bg-surface/70 p-1.5 shadow-sm backdrop-blur lg:flex" aria-label="Main">
@@ -67,12 +67,12 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               id="bag-button"
               onClick={openCart}
               aria-label={`Open your bag, ${count} item${count === 1 ? "" : "s"}`}
-              className="relative grid size-11 place-items-center rounded-full border border-line/70 bg-surface/80 text-ink shadow-sm transition hover:border-gold"
+              className="relative grid size-10 place-items-center rounded-full border border-line/70 bg-surface/80 sm:size-11 text-ink shadow-sm transition hover:border-gold"
             >
               <ShoppingBag className="size-[19px]" />
               <AnimatePresence>
@@ -98,7 +98,7 @@ export function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="grid size-11 place-items-center rounded-full bg-cocoa text-cream transition hover:bg-ink-2 lg:hidden"
+              className="grid size-10 place-items-center rounded-full bg-cocoa text-cream transition hover:bg-ink-2 sm:size-11 lg:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span key={open ? "x" : "m"} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
@@ -121,7 +121,7 @@ export function Header() {
               animate={{ y: 0 }}
               exit={{ y: "-100%" }}
               transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed inset-x-0 top-0 z-[75] max-h-[100svh] overflow-y-auto rounded-b-[32px] bg-bg px-5 pb-7 pt-[92px] shadow-2xl lg:hidden"
+              className="fixed inset-x-0 top-0 z-[75] max-h-[100svh] overflow-y-auto rounded-b-[32px] bg-bg px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-[84px] shadow-2xl sm:pt-[92px] lg:hidden"
             >
               <nav className="flex flex-col gap-2" aria-label="Mobile">
                 {PAGES.map((p, i) => {

@@ -88,10 +88,10 @@ export function ProductDetail({ slug }: { slug: string }) {
             <span aria-current="page" className="font-semibold text-ink-2">{f.name}</span>
           </nav>
 
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             {/* gallery */}
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="relative aspect-square overflow-hidden rounded-[28px] border border-line bg-white shadow-[var(--shadow)] sm:aspect-[5/4] lg:aspect-square">
+            <div className="md:sticky md:top-24 md:self-start lg:top-28">
+              <div className="relative aspect-square overflow-hidden rounded-[28px] border border-line bg-white shadow-[var(--shadow)] sm:aspect-[4/3] md:aspect-square">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.img
                     key={g.src}
@@ -201,7 +201,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <MessageCircle className="size-4" /> Ask us about this on WhatsApp
               </a>
 
-              <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
                 {f.details.map((d) => (
                   <li key={d} className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3 text-sm font-semibold">
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-leaf/12 text-leaf">
@@ -212,9 +212,9 @@ export function ProductDetail({ slug }: { slug: string }) {
                 ))}
               </ul>
 
-              <ul className="mt-6 grid gap-3 border-t border-line pt-6 sm:grid-cols-3">
+              <ul className="mt-6 grid gap-3 border-t border-line pt-6 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
                 {TRUST.map((t) => (
-                  <li key={t.title} className="flex items-start gap-3 sm:flex-col sm:gap-2">
+                  <li key={t.title} className="flex items-start gap-3 sm:flex-col sm:gap-2 md:flex-row md:gap-3 lg:flex-col lg:gap-2">
                     <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold-deep">
                       <t.icon className="size-5" />
                     </span>
@@ -236,7 +236,7 @@ export function ProductDetail({ slug }: { slug: string }) {
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-honey">Made by hand</p>
             <h2 id="process-title" className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-extrabold leading-tight">
-              From nut to <span className="gold-text italic">jar</span>
+              From nut to <span className="gold-text-light italic">jar</span>
             </h2>
             <p className="mt-2 max-w-xl text-cream/70">Every jar starts with shea nuts gathered around Boaterigu and is made by the women of our collective.</p>
           </Reveal>

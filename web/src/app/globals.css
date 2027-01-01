@@ -90,6 +90,15 @@ img { user-select: none; -webkit-user-drag: none; }
   @apply font-display font-extrabold leading-[1.02] tracking-[-0.02em] text-ink;
 }
 @utility gold-text {
+  /* deep enough to read on cream and over photos */
+  background: linear-gradient(100deg, #7f5c12 0%, #b98a22 30%, #9a7420 55%, #c99b34 75%, #7f5c12 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldflow 8s ease-in-out infinite;
+}
+@utility gold-text-light {
   background: linear-gradient(100deg, #9f7a22 0%, #e8bd55 30%, #c9a84c 55%, #f3d98c 75%, #a8822a 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
