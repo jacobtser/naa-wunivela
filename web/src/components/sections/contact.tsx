@@ -96,7 +96,7 @@ export function Contact() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[0.7rem] font-bold uppercase tracking-[0.16em] text-muted">{it.label}</span>
-                    <span className="block break-words font-bold text-ink">{it.value}</span>
+                    <span className="block font-bold text-ink [overflow-wrap:anywhere]">{it.value}</span>
                     <span className="block text-sm text-muted">{it.sub}</span>
                   </span>
                   {it.href && <ArrowRight className="ml-auto size-5 shrink-0 -translate-x-2 text-gold-deep opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />}
