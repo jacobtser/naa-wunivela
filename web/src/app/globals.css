@@ -83,7 +83,7 @@ img { user-select: none; -webkit-user-drag: none; }
   @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
 }
 @utility eyebrow {
-  @apply inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-gold-deep;
+  @apply inline-flex items-center gap-3 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-deep sm:text-[0.72rem] sm:tracking-[0.28em];
   &::before { content: ""; @apply h-px w-8 bg-current; }
 }
 @utility display {

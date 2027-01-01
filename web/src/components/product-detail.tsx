@@ -174,8 +174,9 @@ export function ProductDetail({ slug }: { slug: string }) {
 
               <div ref={buyRef} className="mt-7 flex flex-wrap items-center gap-3">
                 <Qty value={qty} onChange={(n) => setQty(Math.max(1, Math.min(99, n)))} label={`${f.name}, ${size.size}`} />
-                <button onClick={add} className="btn-gold min-w-[11rem] flex-1">
-                  <Plus className="size-4" /> Add to bag · {money(size.price * qty)}
+                <button onClick={add} className="btn-gold min-w-[10rem] flex-1 whitespace-nowrap">
+                  <Plus className="size-4" /> Add to bag
+                  <span className="hidden tabular-nums min-[400px]:inline md:hidden xl:inline">· {money(size.price * qty)}</span>
                 </button>
               </div>
               <div className="mt-3 grid grid-cols-[1fr_auto] gap-3">

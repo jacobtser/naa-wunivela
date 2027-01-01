@@ -127,7 +127,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/75 px-3.5 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-gold-deep shadow-sm backdrop-blur sm:mb-6 sm:px-4 sm:text-[0.78rem] sm:tracking-[0.18em]"
+          className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/75 whitespace-nowrap px-3.5 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-gold-deep min-[360px]:text-[0.66rem] min-[360px]:tracking-[0.14em] shadow-sm backdrop-blur sm:mb-6 sm:px-4 sm:text-[0.78rem] sm:tracking-[0.18em]"
         >
           <span className="size-1.5 shrink-0 rounded-full bg-leaf" /> Handmade in <span className="hidden min-[400px]:inline">Boaterigu,</span> North East Ghana
         </motion.p>
@@ -141,7 +141,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
-          className="mt-4 max-w-[40rem] text-[0.98rem] leading-relaxed text-ink-2 sm:mt-6 sm:text-xl"
+          className="mt-4 max-w-[40rem] text-[0.98rem] leading-relaxed text-ink-2 sm:mt-6 sm:text-xl [@media(max-height:620px)]:hidden"
         >
           Empowering rural women through sustainable shea butter production and agroforestry practices in the North East Region of Ghana.
         </motion.p>
@@ -152,10 +152,10 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
           className="mt-7 flex w-full flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:w-auto sm:gap-3"
         >
-          <Link href="/products/" className="btn-gold min-w-[8.5rem] flex-1 !px-6 !py-3.5 text-base sm:flex-none sm:!px-9 sm:!py-[1.05rem]">
+          <Link href="/products/" className="btn-gold min-w-[8.5rem] flex-1 whitespace-nowrap !px-6 !py-3.5 text-base sm:flex-none sm:!px-9 sm:!py-[1.05rem]">
             Shop now <ArrowRight className="size-4" />
           </Link>
-          <button onClick={() => setVideo(true)} className="btn-ghost group min-w-[8.5rem] flex-1 !bg-white/80 !px-5 !py-3.5 text-base sm:flex-none sm:!px-7 sm:!py-[1.05rem]">
+          <button onClick={() => setVideo(true)} className="btn-ghost group min-w-[8.5rem] flex-1 whitespace-nowrap !bg-white/80 !px-5 !py-3.5 text-base sm:flex-none sm:!px-7 sm:!py-[1.05rem]">
             <span className="relative grid size-7 place-items-center rounded-full bg-cocoa text-cream">
               <span className="absolute inset-0 rounded-full border border-cocoa/40 transition-transform duration-700 group-hover:scale-150 group-hover:opacity-0" />
               <Play className="ml-0.5 size-3 fill-current" />
