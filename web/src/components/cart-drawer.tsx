@@ -78,10 +78,10 @@ export function CartDrawer() {
                         initial={{ opacity: 0, x: 30 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 40, height: 0, paddingTop: 0, paddingBottom: 0 }}
-                        className="flex gap-4 border-b border-line py-4 last:border-0"
+                        className="flex gap-3 border-b border-line py-4 last:border-0 sm:gap-4"
                       >
-                        <div className="size-20 shrink-0 overflow-hidden rounded-2xl bg-white">
-                          <Img src={l.product.image} alt="" className="size-full object-cover" />
+                        <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-20">
+                          <Img src={l.product.image} alt="" className={"size-full " + (l.product.family === "whipped" ? "object-contain p-1" : "object-cover")} />
                         </div>
                         <div className="flex flex-1 flex-col gap-2">
                           <div className="flex items-start justify-between gap-2">

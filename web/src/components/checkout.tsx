@@ -118,7 +118,7 @@ export function Checkout() {
         <form ref={formRef} onSubmit={submit} noValidate className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
           <div className="flex flex-col gap-8">
             {/* products */}
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: EASE }} className="card p-6 sm:p-8">
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: EASE }} className="card p-4 min-[400px]:p-6 sm:p-8">
               <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold">
                 <span className="grid size-9 place-items-center rounded-full bg-ink font-sans text-sm text-bg">1</span> Choose your shea
               </h2>
@@ -126,14 +126,14 @@ export function Checkout() {
                 {PRODUCTS.map((p) => {
                   const q = state[p.id] ?? 0;
                   return (
-                    <motion.li layout key={p.id} className={"flex items-center gap-4 rounded-[22px] border p-3 transition-colors duration-300 sm:p-4 " + (q ? "border-gold bg-gold/[0.07]" : "border-line")}>
-                      <div className="size-20 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-24">
-                        <Img src={p.image} alt={`${p.name}, ${p.size}`} className="size-full object-cover" />
+                    <motion.li layout key={p.id} className={"flex items-center gap-3 rounded-[22px] border p-2.5 transition-colors duration-300 sm:gap-4 sm:p-4 " + (q ? "border-gold bg-gold/[0.07]" : "border-line")}>
+                      <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-24">
+                        <Img src={p.image} alt={`${p.name}, ${p.size}`} className={"size-full " + (p.family === "whipped" ? "object-contain p-1" : "object-cover")} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-bold leading-tight">{p.name}</p>
+                        <p className="text-[0.95rem] font-bold leading-tight sm:text-base">{p.name}</p>
                         <p className="text-sm text-muted">{p.size}</p>
-                        <p className="mt-1 font-display text-xl font-extrabold text-gold-deep">{money(p.price)}</p>
+                        <p className="mt-1 font-display text-lg font-extrabold text-gold-deep sm:text-xl">{money(p.price)}</p>
                       </div>
                       <AnimatePresence mode="wait" initial={false}>
                         {q ? (
@@ -141,7 +141,7 @@ export function Checkout() {
                             <Qty value={q} onChange={(n) => cart.set(p.id, n)} label={`${p.name} ${p.size}`} />
                           </motion.div>
                         ) : (
-                          <motion.button key="a" type="button" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} onClick={() => cart.add(p.id)} className="btn-dark !px-4 !py-2.5 text-sm" aria-label={`Add ${p.name} ${p.size}`}>
+                          <motion.button key="a" type="button" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} onClick={() => cart.add(p.id)} className="btn-dark !px-3.5 !py-2.5 text-sm" aria-label={`Add ${p.name} ${p.size}`}>
                             <Plus className="size-4" /> Add
                           </motion.button>
                         )}
@@ -153,7 +153,7 @@ export function Checkout() {
             </motion.div>
 
             {/* details */}
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} className="card p-6 sm:p-8">
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3, ease: EASE }} className="card p-4 min-[400px]:p-6 sm:p-8">
               <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold">
                 <span className="grid size-9 place-items-center rounded-full bg-ink font-sans text-sm text-bg">2</span> Your details
               </h2>
