@@ -169,7 +169,7 @@ export function Hero() {
       </div>
 
       {/* top products: on a big screen people see them straight away; on a phone "Shop now" and the menu lead there */}
-      <div className="container-x relative pb-5 lg:pb-8">
+      <div className="container-x relative pb-3 lg:pb-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -192,12 +192,14 @@ export function Hero() {
           </ul>
         </motion.div>
 
-        <div className="mt-5 flex justify-center gap-1.5 sm:gap-2" role="group" aria-label="Pictures">
+        <div className="mt-2.5 flex justify-center gap-1.5 sm:gap-2" role="group" aria-label="Pictures">
           {SLIDES.map((sl, i) => (
-            <button key={sl.src} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} aria-pressed={i === slide} className="relative h-1.5 w-5 overflow-hidden rounded-full bg-ink/15 sm:w-7">
-              {i === slide && (
-                <motion.span key={slide} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: "linear" }} className="absolute inset-0 origin-left rounded-full bg-gold-deep" />
-              )}
+            <button key={sl.src} onClick={() => setSlide(i)} aria-label={`Show picture ${i + 1}`} aria-pressed={i === slide} className="py-2.5">
+              <span className="relative block h-1.5 w-5 overflow-hidden rounded-full bg-ink/15 sm:w-7">
+                {i === slide && (
+                  <motion.span key={slide} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: "linear" }} className="absolute inset-0 origin-left rounded-full bg-gold-deep" />
+                )}
+              </span>
             </button>
           ))}
         </div>

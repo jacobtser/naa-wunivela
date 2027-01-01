@@ -126,22 +126,22 @@ export function Checkout() {
                 {PRODUCTS.map((p) => {
                   const q = state[p.id] ?? 0;
                   return (
-                    <motion.li layout key={p.id} className={"flex items-center gap-3 rounded-[22px] border p-2.5 transition-colors duration-300 sm:gap-4 sm:p-4 " + (q ? "border-gold bg-gold/[0.07]" : "border-line")}>
+                    <motion.li layout key={p.id} className={"flex flex-wrap items-center gap-3 rounded-[22px] border p-2.5 transition-colors duration-300 sm:gap-4 sm:p-4 " + (q ? "border-gold bg-gold/[0.07]" : "border-line")}>
                       <div className="size-16 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-24">
                         <Img src={p.image} alt={`${p.name}, ${p.size}`} className={"size-full " + (p.family === "whipped" ? "object-contain p-1" : "object-cover")} />
                       </div>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-[7.5rem] flex-1">
                         <p className="text-[0.95rem] font-bold leading-tight sm:text-base">{p.name}</p>
                         <p className="text-sm text-muted">{p.size}</p>
                         <p className="mt-1 font-display text-lg font-extrabold text-gold-deep sm:text-xl">{money(p.price)}</p>
                       </div>
                       <AnimatePresence mode="wait" initial={false}>
                         {q ? (
-                          <motion.div key="q" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>
+                          <motion.div key="q" className="ml-auto" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}>
                             <Qty value={q} onChange={(n) => cart.set(p.id, n)} label={`${p.name} ${p.size}`} />
                           </motion.div>
                         ) : (
-                          <motion.button key="a" type="button" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} onClick={() => cart.add(p.id)} className="btn-dark !px-3.5 !py-2.5 text-sm" aria-label={`Add ${p.name} ${p.size}`}>
+                          <motion.button key="a" type="button" style={{ marginLeft: "auto" }} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} onClick={() => cart.add(p.id)} className="btn-dark !px-3.5 !py-2.5 text-sm" aria-label={`Add ${p.name} ${p.size}`}>
                             <Plus className="size-4" /> Add
                           </motion.button>
                         )}
