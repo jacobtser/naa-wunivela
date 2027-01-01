@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { PageHead } from "@/components/page-head";
 import { About } from "@/components/sections/about";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About | Naa-Wuni Vela Shea Butter",
+export const metadata = pageMeta({
+  title: "About us",
   description: "The story, team, impact and supporters of the Naa-Wuni Vela Shea Empowering Project in Boaterigu, North East Ghana.",
-};
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (

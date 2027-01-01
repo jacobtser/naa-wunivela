@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Lock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/data";
 import { sendMessage } from "@/lib/orders";
@@ -168,7 +169,10 @@ export function Contact() {
                   </div>
                   <div className="mt-2 flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
                     <p className="flex items-center gap-2 text-sm text-muted">
-                      <Lock className="size-4" /> Your information is secure and private
+                      <Lock className="size-4" /> Used only to answer you.{" "}
+                      <Link href="/privacy/" className="font-semibold underline underline-offset-4 hover:text-gold-deep">
+                        Privacy
+                      </Link>
                     </p>
                     <button type="submit" disabled={state === "sending"} className="btn-gold w-full sm:w-auto disabled:opacity-70">
                       {state === "sending" ? (

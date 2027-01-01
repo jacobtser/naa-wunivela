@@ -5,7 +5,7 @@ import { Eye, Leaf, MessageCircle, Plus, ShoppingBag, ClipboardList, Send } from
 import Link from "next/link";
 import { useRef } from "react";
 import { cart } from "@/lib/cart";
-import { CONTACT, PRODUCTS, money, type Product } from "@/lib/data";
+import { CONTACT, PRODUCTS, money, productPath, type Product } from "@/lib/data";
 import { asset } from "@/lib/asset";
 import { useUI } from "../providers";
 import { Reveal } from "../ui/motion";
@@ -54,11 +54,11 @@ function ProductCard({ p }: { p: Product }) {
             loading="lazy"
             className={"absolute inset-0 size-full transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.08] " + (whipped ? "object-contain p-4" : "object-cover")}
           />
-          <span className={"absolute left-4 top-4 z-10 rounded-full px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] " + (p.badge === "Best Seller" ? "bg-cocoa text-honey" : "bg-leaf text-white")}>{p.badge}</span>
+          <span className={"absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] " + (p.badge === "Best Seller" ? "bg-cocoa text-honey" : "bg-leaf text-white")}>{p.badge}</span>
           <button
             onClick={() => openQuick(p)}
             aria-label={`Quick view of ${p.name}, ${p.size}`}
-            className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-cocoa/90 px-4 py-2 text-xs font-bold text-cream shadow-lg backdrop-blur transition-all duration-300 hover:bg-cocoa lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+            className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-cocoa/90 px-4 py-2 text-xs font-bold text-cream shadow-lg backdrop-blur transition-all duration-300 hover:bg-cocoa lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
           >
             <Eye className="size-4" /> Quick view
           </button>
@@ -67,7 +67,11 @@ function ProductCard({ p }: { p: Product }) {
         <div className="flex flex-1 flex-col gap-3 p-5">
           <div>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-gold-deep">{p.size}</p>
-            <h3 className="mt-1 font-display text-[1.4rem] font-extrabold leading-tight tracking-tight">{p.name}</h3>
+            <h3 className="mt-1 font-display text-[1.4rem] font-extrabold leading-tight tracking-tight">
+              <Link href={`${productPath(p)}?size=${p.id}`} className="after:absolute after:inset-0 after:z-[1] after:content-[''] hover:text-gold-deep">
+                {p.name}
+              </Link>
+            </h3>
           </div>
           <p className="text-[0.92rem] leading-relaxed text-ink-2">{p.description}</p>
           <ul className="flex flex-wrap gap-1.5">
@@ -78,7 +82,7 @@ function ProductCard({ p }: { p: Product }) {
               </li>
             ))}
           </ul>
-          <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
+          <div className="relative z-20 mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
             <p className="font-display text-[1.65rem] font-extrabold leading-none text-gold-deep tabular-nums">{money(p.price)}</p>
             <div className="flex gap-2">
               <Link href={`/order/?product=${p.id}`} aria-label={`Order ${p.name}, ${p.size} now`} className="grid size-11 place-items-center rounded-full border border-line text-ink transition hover:border-gold hover:bg-gold/10">

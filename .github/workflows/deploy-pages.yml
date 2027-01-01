@@ -1,5 +1,11 @@
-# Builds the Next.js site in web/ and publishes it to GitHub Pages.
+# Builds the site in web/ and publishes it to GitHub Pages.
 # Needs Settings > Pages > Source set to "GitHub Actions".
+#
+# Your own domain: add a repository variable CUSTOM_DOMAIN (Settings > Secrets
+# and variables > Actions > Variables), for example www.example.com. The next
+# build then serves the site at the domain's root, writes the CNAME file and uses
+# the domain in every link, the sitemap and the sharing cards. Without it, the
+# site stays at https://jacobtser.github.io/naa-wunivela/.
 name: Deploy site to GitHub Pages
 
 on:
@@ -30,12 +36,26 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Pick the address
+        env:
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+        run: |
+          domain="$(printf '%s' "$CUSTOM_DOMAIN" | tr -d '[:space:]' | sed -E 's#^https?://##; s#/+$##')"
+          if [ -n "$domain" ]; then
+            echo "BASE_PATH=" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://$domain" >> "$GITHUB_ENV"
+            echo "DOMAIN=$domain" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/naa-wunivela" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://jacobtser.github.io/naa-wunivela" >> "$GITHUB_ENV"
+          fi
       - run: npm run build
         env:
-          BASE_PATH: /naa-wunivela
-          SITE_URL: https://jacobtser.github.io/naa-wunivela
           NEXT_TELEMETRY_DISABLED: "1"
-      - run: touch out/.nojekyll
+      - name: Finish the output
+        run: |
+          touch out/.nojekyll
+          if [ -n "${DOMAIN:-}" ]; then printf '%s\n' "$DOMAIN" > out/CNAME; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/out

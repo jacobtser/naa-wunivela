@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 import { ArrowUp, Heart } from "lucide-react";
 import Link from "next/link";
-import { CONTACT, PRODUCTS } from "@/lib/data";
+import { CONTACT, PRODUCTS, productPath } from "@/lib/data";
 import { PAGES } from "@/lib/nav";
 import { Img } from "./ui/img";
 
@@ -28,7 +28,7 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-honey">Explore</h4>
             <ul className="mt-5 flex flex-col gap-3 text-cream/80">
-              {PAGES.map(({ href, label }) => (
+              {[...PAGES, { href: "/order/", label: "Order" }, { href: "/contact/#faq", label: "Questions and answers" }].map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className="transition hover:text-honey">
                     {label}
@@ -42,7 +42,7 @@ export function Footer() {
             <ul className="mt-5 flex flex-col gap-3 text-cream/80">
               {PRODUCTS.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/order/?product=${p.id}`} className="transition hover:text-honey">
+                  <Link href={`${productPath(p)}?size=${p.id}`} className="transition hover:text-honey">
                     {p.family === "pure" ? "Pure Shea Butter (4kg)" : `Whipped Shea, ${p.size.toLowerCase()}`}
                   </Link>
                 </li>
@@ -79,7 +79,12 @@ export function Footer() {
         </motion.p>
 
         <div className="flex flex-col items-center justify-between gap-4 py-6 text-sm text-cream/55 sm:flex-row">
-          <p>© {new Date().getFullYear()} Naa-Wuni Vela. All rights reserved.</p>
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} Naa-Wuni Vela. All rights reserved.{" "}
+            <Link href="/privacy/" className="underline-offset-4 transition hover:text-honey hover:underline">
+              Privacy
+            </Link>
+          </p>
           <p className="flex items-center gap-1.5">
             Crafted with <Heart className="size-4 fill-ember text-ember" /> by The Developers Team
           </p>

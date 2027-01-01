@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
 import { cart } from "@/lib/cart";
-import { PRODUCTS, money } from "@/lib/data";
+import { PRODUCTS, money, productPath } from "@/lib/data";
 import { useUI } from "../providers";
 import { OLD_HASHES } from "@/lib/nav";
 import { VideoModal } from "../video-modal";
@@ -51,7 +51,7 @@ function TopProduct({ id }: { id: string }) {
   const p = PRODUCTS.find((x) => x.id === id)!;
   return (
     <div className="group flex h-full items-center gap-3 rounded-[18px] border border-line/70 bg-white p-2.5 transition duration-500 ease-out-expo hover:-translate-y-1 hover:border-gold hover:shadow-[0_16px_30px_-18px_rgba(36,22,13,0.5)]">
-      <Link href={`/order/?product=${p.id}`} className="size-14 shrink-0 overflow-hidden rounded-xl bg-white" aria-label={`Order ${p.name}, ${p.size}`}>
+      <Link href={`${productPath(p)}?size=${p.id}`} className="size-14 shrink-0 overflow-hidden rounded-xl bg-white" aria-label={`${p.name}, ${p.size}`}>
         <img src={asset(p.image)} alt="" className={"size-full transition-transform duration-700 group-hover:scale-110 " + (p.family === "whipped" ? "object-contain" : "object-cover")} />
       </Link>
       <div className="min-w-0 flex-1">
@@ -86,6 +86,9 @@ export function Hero() {
   }, [router]);
 
   useEffect(() => {
+    // Load the next picture early so the change is smooth on slow connections.
+    const next = new Image();
+    next.src = asset(SLIDES[(slide + 1) % SLIDES.length].src);
     const t = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), SLIDE_MS);
     return () => clearTimeout(t);
   }, [slide]);
@@ -100,6 +103,8 @@ export function Hero() {
           <motion.img
             src={asset(s.src)}
             alt={s.alt}
+            fetchPriority={slide === 0 ? "high" : "auto"}
+            decoding="async"
             initial={{ scale: 1.14 }}
             animate={{ scale: 1.02 }}
             transition={{ duration: SLIDE_MS / 1000 + 1.4, ease: "linear" }}

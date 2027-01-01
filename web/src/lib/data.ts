@@ -261,3 +261,91 @@ export function findProduct(id: string | null | undefined): Product | null {
 export function money(n: number): string {
   return `${CONFIG.currency} ${Number(n || 0).toFixed(2)}`;
 }
+
+/* ---------- product pages ---------- */
+
+export interface Family {
+  family: ProductFamily;
+  slug: string;
+  name: string;
+  short: string;
+  intro: string;
+  details: string[];
+  gallery: { src: string; alt: string; studio?: boolean }[];
+}
+
+/** One page per product; the sizes are picked on the page. Wording comes from the business's own site. */
+export const FAMILIES: Family[] = [
+  {
+    family: "pure",
+    slug: "pure-shea-butter",
+    name: "Pure Shea Butter",
+    short: "Raw, unrefined Grade A shea in a 4kg tub.",
+    intro: "100% natural, unrefined shea butter straight from Ghana, made by the women of Boaterigu. Perfect for skin and hair care.",
+    details: ["100% natural and unrefined", "Grade A quality", "No additives", "4kg tub"],
+    gallery: [
+      { src: "/images/product-pure-4kg.webp", alt: "A 4kg tub of Naa-Wuni Vela pure shea butter" },
+      { src: "/images/step-butter.webp", alt: "Freshly made shea butter in a bowl" },
+      { src: "/images/step-kneading.webp", alt: "Women of the collective kneading shea paste" },
+    ],
+  },
+  {
+    family: "whipped",
+    slug: "whipped-shea-butter",
+    name: "Whipped Shea Butter",
+    short: "Light, airy and soft, in three jar sizes.",
+    intro: "Natural shea butter whipped until light and soft, plain or with essential oils. Gentle and nourishing, in small, medium and large jars.",
+    details: ["Natural, or with essential oils", "Natural fragrance", "Eco-friendly", "Small, medium and large jars"],
+    gallery: [
+      { src: "/images/product-whipped-small.webp", alt: "A small jar of whipped shea butter", studio: true },
+      { src: "/images/product-whipped-medium.webp", alt: "A medium jar of whipped shea butter", studio: true },
+      { src: "/images/product-whipped-large.webp", alt: "A large jar of whipped shea butter", studio: true },
+    ],
+  },
+];
+
+export const familyOf = (p: Product) => FAMILIES.find((f) => f.family === p.family)!;
+export const sizesOf = (f: ProductFamily) => PRODUCTS.filter((p) => p.family === f);
+export const productPath = (p: Product | Family) => `/products/${"slug" in p ? p.slug : familyOf(p).slug}/`;
+
+/** The journey from nut to jar, from the collective's own photos. */
+export const PROCESS = [
+  { title: "Gathering nuts", text: "Shea nuts are collected from the trees around Boaterigu.", image: "/images/step-nuts.webp" },
+  { title: "Sorting", text: "The women sort the nuts by hand.", image: "/images/step-sorting.webp" },
+  { title: "Pounding", text: "The kernels are pounded into a coarse paste.", image: "/images/step-pounding.webp" },
+  { title: "Cooking", text: "The paste is heated over an open fire.", image: "/images/step-cooking.webp" },
+  { title: "Kneading", text: "The women knead the paste together in basins.", image: "/images/step-kneading.webp" },
+  { title: "Shea butter", text: "Smooth, natural shea butter, ready for the jar.", image: "/images/step-butter.webp" },
+];
+
+/** Answers taken from the business's own site and order page. */
+export const FAQ = [
+  {
+    q: "How do I order?",
+    a: "Add products to your bag and fill in your name, phone, email and delivery address on the Order page. You then send the order to our team on WhatsApp, and we confirm it with you.",
+  },
+  {
+    q: "How do I pay?",
+    a: "We accept mobile money (MoMo) and other payment methods. Once your order is in, our team sends you payment instructions on WhatsApp. Nothing is charged on this website.",
+  },
+  {
+    q: "Do you deliver?",
+    a: "Yes, we deliver within Ghana with logistics partners. Delivery times and rates depend on where you are, so our team confirms them with you on WhatsApp.",
+  },
+  {
+    q: "What is in your pure shea butter?",
+    a: "Only shea. It is 100% natural, unrefined Grade A shea butter with no additives, made by hand in Boaterigu.",
+  },
+  {
+    q: "What is the difference with whipped shea?",
+    a: "Whipped shea is shea butter whipped until it is light and soft, either plain or with essential oils. It comes in small, medium and large jars.",
+  },
+  {
+    q: "Who makes it?",
+    a: "Women of the Naa-Wuni Vela collective in Boaterigu, in the Bunkpurugu-Nakpanduri District of the North East Region. Every order supports their work.",
+  },
+  {
+    q: "How can I support the project?",
+    a: "Send us a message on the Contact page and choose to become a supporter, or call us. We will tell you how you can help.",
+  },
+];

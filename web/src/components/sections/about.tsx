@@ -208,7 +208,17 @@ export function About() {
                 id={`tab-${t.id}`}
                 aria-selected={active}
                 aria-controls="about-panel"
+                tabIndex={active ? 0 : -1}
                 onClick={() => choose(t.id)}
+                onKeyDown={(e) => {
+                  const i = TABS.findIndex((x) => x.id === tab);
+                  const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+                  if (to === null) return;
+                  e.preventDefault();
+                  const n = TABS[(to + TABS.length) % TABS.length].id;
+                  choose(n);
+                  document.getElementById(`tab-${n}`)?.focus();
+                }}
                 className={"relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors sm:px-6 sm:py-3 " + (active ? "text-cocoa" : "border border-line bg-surface text-ink-2 hover:text-ink sm:border-0 sm:bg-transparent")}
               >
                 {active && <motion.span layoutId="about-tab" className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f3d98c] to-gold shadow-[0_6px_16px_-8px_rgba(159,122,34,0.9)]" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
